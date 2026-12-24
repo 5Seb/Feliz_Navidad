@@ -1,0 +1,1620 @@
+/* ============================================================
+   Navidad Pixelada - estilo pixel-art estilizado
+   Todo con bordes duros, bloques y sombras sin desenfoque.
+   ============================================================ */
+
+:root {
+  --ink: #161522;
+  --panel: #1c2257;
+  --panel-border: #8ea2ff;
+  --text: #f4f6ff;
+  --accent: #ffd65a;
+  --snow: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Press Start 2P", monospace;
+  color: var(--text);
+  background: #090c22;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+.page {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.scene-panel {
+  background: var(--panel);
+  border-bottom: 4px solid var(--panel-border);
+  padding: 0;
+  margin: 0;
+  flex: 1 1 auto;
+  display: flex;
+}
+
+.scene {
+  position: relative;
+  width: 100%;
+  min-height: 72vh;
+  height: calc(100vh - 150px);
+  overflow: hidden;
+  image-rendering: pixelated;
+  background: #111;
+}
+
+@media (max-width: 700px) {
+  .modal-card { padding: 18px 14px; }
+  .modal-card h2 { font-size: 16px; }
+  .modal-message { font-size: 9px; }
+}
+
+.story-scene {
+  position: absolute;
+  inset: 0;
+  display: none;
+}
+
+.story-scene.active {
+  display: block;
+}
+
+.pixel-art {
+  image-rendering: pixelated;
+  display: block;
+}
+
+.pixel-art rect {
+  shape-rendering: crispEdges;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ===================== ESCENA 1: HABITACIÓN ===================== */
+
+.room {
+  position: absolute;
+  inset: 0;
+  background: #c9b693;
+}
+
+.room-wall {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 68%;
+  background:
+    repeating-linear-gradient(90deg, #b98ea0 0 22px, #b48798 22px 46px),
+    repeating-linear-gradient(0deg, rgba(255,255,255,0.08) 0 2px, transparent 2px 46px);
+  border-bottom: 8px solid #8a5f52;
+}
+
+.room-floor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 32%;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #8a5a3a 0 10px,
+      #946244 10px 38px,
+      #7a4e32 38px 48px,
+      #84583a 48px 78px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(0,0,0,0.08) 0 2px,
+      transparent 2px 20px,
+      rgba(255,255,255,0.06) 20px 22px,
+      transparent 22px 40px
+    );
+}
+
+.room-floor::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 12px;
+  background: #6f4630;
+  box-shadow: 0 4px 0 #8a5f45, 0 12px 0 rgba(0,0,0,0.08);
+}
+
+.floor-rug {
+  position: absolute;
+  left: 24%;
+  bottom: 18px;
+  width: min(420px, 44vw);
+  height: 64px;
+  background: #7a3f52;
+  border: 4px solid #5a2c3a;
+  box-shadow: inset 0 0 0 6px #9a5a6a, inset 0 0 0 12px #7a3f52;
+}
+
+.floor-rug::before,
+.floor-rug::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  background: #d8c38a;
+  transform: translateY(-50%);
+}
+
+.floor-rug::before { left: 16px; box-shadow: 22px 0 0 #d8c38a; }
+.floor-rug::after { right: 16px; box-shadow: -22px 0 0 #d8c38a; }
+
+/* Árbol reutilizado en la habitación de Liz */
+.room-tree-wrap {
+  position: absolute;
+  left: 3%;
+  bottom: 11%;
+  width: 250px;
+  z-index: 3;
+}
+
+/* Ventana */
+.window {
+  position: absolute;
+  top: 44px;
+  left: 54px;
+  width: 220px;
+  height: 160px;
+  background: #162a5a;
+  border: 8px solid #e6d8c8;
+  box-shadow: 0 0 0 4px #8a6a5a, 6px 6px 0 rgba(0,0,0,0.18);
+}
+
+.window-sky {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    #0d1f52 0 35%,
+    #162e6b 35% 65%,
+    #24418f 65% 100%
+  );
+}
+
+.win-star {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: #fff7a8;
+  box-shadow: 4px 4px 0 #fff7a855;
+}
+
+.ws1 { top: 14px; left: 24px; }
+.ws2 { top: 30px; right: 26px; }
+.ws3 { top: 48px; left: 54px; }
+
+.win-snow {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 20px;
+  background: #eef4ff;
+  box-shadow:
+    -14px -6px 0 #eef4ff,
+    18px -8px 0 #eef4ff,
+    52px -4px 0 #eef4ff,
+    92px -8px 0 #eef4ff;
+}
+
+.window-frame-x,
+.window-frame-y {
+  position: absolute;
+  background: #e6d8c8;
+  box-shadow: 2px 2px 0 #8a6a5a;
+}
+
+.window-frame-x {
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 6px;
+  transform: translateY(-50%);
+}
+
+.window-frame-y {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 6px;
+  transform: translateX(-50%);
+}
+
+.window-sill {
+  position: absolute;
+  left: -12px;
+  right: -12px;
+  bottom: -16px;
+  height: 10px;
+  background: #d8c7a0;
+  border: 4px solid #8a6a5a;
+}
+
+/* Póster */
+.poster {
+  position: absolute;
+  top: 62px;
+  left: 296px;
+  width: 100px;
+  height: 120px;
+  background: #7dbb7a;
+  border: 6px solid #5b8f5a;
+  box-shadow: 6px 6px 0 rgba(0,0,0,0.2);
+}
+
+.poster-art {
+  width: 100%;
+  height: 100%;
+}
+
+/* Escritorio */
+.desk {
+  position: absolute;
+  left: 46%;
+  bottom: 18%;
+  width: 280px;
+  height: 140px;
+  z-index: 5;
+}
+
+.desk-top {
+  position: absolute;
+  left: 0;
+  top: 30px;
+  width: 280px;
+  height: 20px;
+  background: #c98a55;
+  border: 4px solid #8a5a3a;
+  box-shadow: inset 0 4px 0 #e1a875, inset 0 -4px 0 #a06a42;
+}
+
+.desk-edge {
+  position: absolute;
+  left: 4px;
+  top: 54px;
+  width: 272px;
+  height: 6px;
+  background: #8a5a3a;
+}
+
+.desk-leg {
+  position: absolute;
+  top: 60px;
+  width: 18px;
+  height: 80px;
+  background: #8a5a3a;
+  box-shadow: inset 4px 0 0 #a06a42, inset -4px 0 0 #6f4630;
+}
+
+.desk-leg.dl { left: 18px; }
+.desk-leg.dr { right: 18px; }
+
+.paper-sheet {
+  position: absolute;
+  left: 88px;
+  top: 0;
+  width: 88px;
+  height: 40px;
+  background: #fffaf0;
+  border: 3px solid #d8ccb0;
+  box-shadow: 4px 4px 0 rgba(0,0,0,0.12);
+}
+
+.paper-sheet::before {
+  content: "";
+  position: absolute;
+  right: -3px;
+  top: -3px;
+  width: 8px;
+  height: 8px;
+  background: #d8ccb0;
+  box-shadow: -4px 4px 0 #f3ead8;
+}
+
+.paper-line {
+  height: 3px;
+  background: #d8ccb0;
+  margin: 6px 8px;
+}
+
+.pl2 { width: 56px; }
+.pl3 { width: 40px; }
+
+.pencil {
+  position: absolute;
+  left: 178px;
+  top: 12px;
+  width: 40px;
+  height: 8px;
+  background: #f4c542;
+  border: 2px solid #c89a2a;
+  box-shadow: inset 0 2px 0 #ffe08a;
+}
+
+.pencil::after {
+  content: "";
+  position: absolute;
+  right: -8px;
+  top: 0;
+  width: 6px;
+  height: 4px;
+  background: #f2c9a0;
+  box-shadow: 2px 2px 0 #b98a68;
+}
+
+/* Liz de pie en la habitación */
+.liz-desk-wrap {
+  position: absolute;
+  left: 28%;
+  bottom: 18%;
+  width: 155px;
+  z-index: 6;
+  text-align: center;
+}
+
+.liz-desk {
+  width: 100%;
+  height: auto;
+  transform: scaleX(0.88);
+  transform-origin: bottom center;
+  filter: drop-shadow(4px 4px 0 rgba(0,0,0,0.28));
+}
+
+/* Carta */
+.letter-card {
+  position: absolute;
+  top: 38px;
+  right: 58px;
+  width: min(400px, 38vw);
+  height: 330px;
+  background: #fff8e6;
+  color: #4a3522;
+  border: 6px solid #d8c38a;
+  box-shadow: 6px 6px 0 #8a6a4a, 10px 10px 0 rgba(0,0,0,0.16);
+  padding: 16px 16px 20px;
+  z-index: 10;
+}
+
+.letter-title {
+  font-size: 10px;
+  color: #a04a3a;
+  margin-bottom: 14px;
+  text-align: center;
+  border-bottom: 3px solid #d8c38a;
+  padding-bottom: 10px;
+}
+
+.letter-body {
+  font-size: 9px;
+  line-height: 2;
+  white-space: pre-line;
+  height: 230px;
+  overflow: hidden;
+}
+
+/* Sobre en mesa / carta viajando */
+.desk-envelope {
+  position: absolute;
+  right: 24px;
+  top: -8px;
+  width: 72px;
+  height: 48px;
+  z-index: 8;
+}
+
+.env-body {
+  position: absolute;
+  inset: 0;
+  background: #f6ecd0;
+  border: 4px solid #d8c38a;
+  box-shadow: inset 0 -8px 0 #eadcae;
+}
+
+.env-flap {
+  position: absolute;
+  left: 6px;
+  top: 6px;
+  width: 6px;
+  height: 6px;
+  background: #eadcae;
+  box-shadow:
+    8px 0 0 #eadcae,
+    16px 0 0 #eadcae,
+    24px 0 0 #eadcae,
+    32px 0 0 #eadcae,
+    40px 0 0 #eadcae,
+    8px 8px 0 #eadcae,
+    16px 8px 0 #eadcae,
+    24px 8px 0 #eadcae,
+    32px 8px 0 #eadcae;
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.3, 1);
+  transform-origin: top center;
+}
+
+.flying-letter.letter-opened .env-flap {
+  transform: translateY(-10px);
+}
+
+.env-paper {
+  position: absolute;
+  left: 10px;
+  top: 8px;
+  width: 44px;
+  height: 24px;
+  background: #fffaf0;
+  border: 2px solid #e6dcc2;
+  opacity: 0;
+  transform: translateY(0);
+}
+
+/* ===================== ESCENA 2: CASA DE SANTA ===================== */
+
+.santa-house {
+  position: absolute;
+  inset: 0;
+  background: #6b4632;
+}
+
+.house-wall {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 70%;
+  background:
+    repeating-linear-gradient(180deg, #8b5a3c 0 26px, #7e5137 26px 54px),
+    repeating-linear-gradient(90deg, rgba(0,0,0,0.08) 0 2px, transparent 2px 108px);
+  border-bottom: 8px solid #5a3524;
+}
+
+.house-floor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 30%;
+  background:
+    repeating-linear-gradient(90deg, #6f452f 0 46px, #643e2a 46px 94px),
+    repeating-linear-gradient(0deg, transparent 0 38px, rgba(0,0,0,0.18) 38px 42px);
+}
+
+.house-window {
+  position: absolute;
+  top: 44px;
+  right: 100px;
+  width: 210px;
+  height: 155px;
+  background: #243f7a;
+  border: 8px solid #d8c7a0;
+  box-shadow: 0 0 0 4px #6a4a36, 6px 6px 0 rgba(0,0,0,0.2);
+}
+
+.house-window-glow {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(90deg, #ffe89a22 0 10px, transparent 10px 20px);
+  box-shadow: inset 0 -24px 0 #ffe89a33;
+}
+
+.house-sill {
+  position: absolute;
+  left: -12px;
+  right: -12px;
+  bottom: -16px;
+  height: 10px;
+  background: #d8c7a0;
+  border: 4px solid #6a4a36;
+}
+
+/* Corona */
+.wreath {
+  position: absolute;
+  top: 66px;
+  left: 110px;
+  width: 100px;
+  height: 100px;
+  filter: drop-shadow(4px 4px 0 rgba(0,0,0,0.22));
+}
+
+.wreath-art {
+  width: 100%;
+  height: 100%;
+}
+
+/* Estantería */
+.shelf {
+  position: absolute;
+  top: 188px;
+  left: 84px;
+  width: 180px;
+  height: 60px;
+}
+
+.shelf-board {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 180px;
+  height: 10px;
+  background: #c89a6a;
+  border: 3px solid #8a5a3a;
+  box-shadow: inset 0 3px 0 #e0b482;
+}
+
+.shelf-book {
+  position: absolute;
+  bottom: 10px;
+  width: 22px;
+  border: 3px solid rgba(0,0,0,0.18);
+  box-shadow: inset 3px 0 0 rgba(255,255,255,0.18), inset -3px 0 0 rgba(0,0,0,0.14);
+}
+
+.sb1 { left: 14px; height: 42px; background: #d96b6b; }
+.sb2 { left: 40px; height: 36px; background: #6fa8dc; }
+.sb3 { left: 66px; height: 46px; background: #7acb7a; }
+.sb4 { left: 92px; height: 32px; background: #ffd65a; }
+
+/* Árbol reutilizado en la casa de Santa */
+.house-tree-wrap {
+  position: absolute;
+  right: 12%;
+  bottom: 14%;
+  width: 280px;
+  z-index: 4;
+}
+
+/* Santa leyendo */
+.santa-reading-wrap {
+  position: absolute;
+  left: 18%;
+  bottom: 14%;
+  width: 300px;
+  text-align: center;
+  z-index: 6;
+}
+
+.santa-reading {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(4px 4px 0 rgba(0,0,0,0.28));
+}
+
+.surprise-mark {
+  position: absolute;
+  top: -14px;
+  right: 22px;
+  font-size: 28px;
+  color: #ffd65a;
+  text-shadow: 3px 3px 0 #8a3a00;
+  animation: popMark 0.5s steps(2, end) infinite;
+  z-index: 5;
+}
+
+@keyframes popMark {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* Lista */
+.long-list {
+  position: absolute;
+  top: 36px;
+  left: 44%;
+  width: min(330px, 30vw);
+  background: #fff8e6;
+  color: #4a3522;
+  border: 6px solid #d8c38a;
+  box-shadow: 6px 6px 0 #8a6a4a, 10px 10px 0 rgba(0,0,0,0.16);
+  padding: 14px;
+  z-index: 10;
+  transform-origin: center center;
+}
+
+.long-list-title {
+  font-size: 9px;
+  color: #a04a3a;
+  margin-bottom: 10px;
+  text-align: center;
+  border-bottom: 3px solid #d8c38a;
+  padding-bottom: 8px;
+}
+
+.long-list-items p {
+  margin: 0;
+  font-size: 8px;
+  line-height: 1.9;
+}
+
+/* ===================== ESCENA 3: NOCHE NEVADA ===================== */
+
+.night-scene {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    #0a123f 0 24%,
+    #12215d 24% 48%,
+    #1b327a 48% 72%,
+    #25408f 72% 100%
+  );
+}
+
+.sky {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: #fff7a8;
+  box-shadow: 4px 4px 0 #fff7a844;
+  animation: twinkle 2.2s steps(2, end) infinite;
+}
+
+.s1 { top: 40px; left: 8%; animation-delay: 0s; }
+.s2 { top: 80px; left: 22%; animation-delay: 0.5s; }
+.s3 { top: 55px; left: 48%; animation-delay: 1s; }
+.s4 { top: 90px; left: 70%; animation-delay: 1.4s; }
+.s5 { top: 35px; left: 84%; animation-delay: 0.8s; }
+
+@keyframes twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.moon {
+  position: absolute;
+  top: 36px;
+  right: 64px;
+  width: 64px;
+  height: 64px;
+  filter: drop-shadow(4px 4px 0 rgba(0,0,0,0.2));
+}
+
+/* Suelo */
+.ground {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 140px;
+  background: linear-gradient(180deg, #eaf2ff 0 40%, #dfeaff 40% 100%);
+  border-top: 6px solid #ffffff;
+}
+
+.snow-hill {
+  position: absolute;
+  background: #f7fbff;
+  border-top: 6px solid #ffffff;
+}
+
+.hill-left {
+  width: 240px;
+  height: 56px;
+  left: -20px;
+  top: -28px;
+  box-shadow: 48px -12px 0 #f7fbff, 96px -6px 0 #f7fbff;
+}
+
+.hill-right {
+  width: 300px;
+  height: 64px;
+  right: -10px;
+  top: -32px;
+  box-shadow: -56px -12px 0 #f7fbff, -112px -6px 0 #f7fbff;
+}
+
+.ground::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 18px;
+  height: 6px;
+  background: #d6e6ff;
+  box-shadow: 0 18px 0 #d6e6ff, 0 38px 0 #dce9ff, 0 56px 0 #dce9ff;
+  opacity: 0.8;
+}
+
+/* Nieve */
+.snow-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 8;
+}
+
+.snowflake {
+  position: absolute;
+  top: -10px;
+  width: 6px;
+  height: 6px;
+  background: var(--snow);
+  opacity: 0.9;
+  animation-name: fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes fall {
+  0% { transform: translateY(-10px) translateX(0); }
+  100% { transform: translateY(110vh) translateX(var(--drift)); }
+}
+
+/* Árbol */
+.tree-wrap {
+  position: absolute;
+  left: 50%;
+  bottom: 90px;
+  transform: translateX(-50%);
+  width: min(400px, 44vw);
+  z-index: 5;
+}
+
+.tree {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(5px 5px 0 rgba(0,0,0,0.28));
+}
+
+.light {
+  animation: blink 1.1s steps(2, end) infinite;
+}
+
+.light-a { animation-delay: 0s; }
+.light-b { animation-delay: 0.35s; }
+.light-c { animation-delay: 0.7s; }
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+
+/* Trineo */
+.sleigh-wrap {
+  position: absolute;
+  top: 64px;
+  left: -260px;
+  width: 260px;
+  z-index: 9;
+}
+
+.sleigh {
+  width: 100%;
+  height: auto;
+  /* Los renos van delante en la dirección del vuelo */
+  transform: scaleX(-1);
+  transform-origin: center center;
+  filter: drop-shadow(5px 5px 0 rgba(0,0,0,0.28));
+}
+
+.sleigh-wrap.flying {
+  animation: sleighFly 7s steps(20, end) forwards;
+}
+
+@keyframes sleighFly {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(calc(25vw + 80px), 10px); }
+  40% { transform: translate(calc(45vw + 160px), -10px); }
+  60% { transform: translate(calc(65vw + 240px), 10px); }
+  80% { transform: translate(calc(85vw + 320px), -5px); }
+  100% { transform: translate(calc(100vw + 420px), 0); }
+}
+
+/* Mensaje */
+.select-gift-msg {
+  position: absolute;
+  top: 170px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #11163f;
+  color: #ffd65a;
+  padding: 14px 18px;
+  border: 4px solid #ffd65a;
+  box-shadow: 5px 5px 0 #0a0e2a;
+  font-size: 10px;
+  z-index: 20;
+  text-align: center;
+  animation: pulseMsg 1s steps(2, end) infinite;
+}
+
+@keyframes pulseMsg {
+  0%, 100% { transform: translateX(-50%); }
+  50% { transform: translateX(-50%) translateY(-4px); }
+}
+
+/* Regalos */
+.gifts {
+  position: absolute;
+  left: 50%;
+  bottom: 92px;
+  transform: translateX(-50%);
+  width: 380px;
+  height: 80px;
+  z-index: 8;
+}
+
+.gift {
+  position: absolute;
+  bottom: 0;
+  border: none;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.gift:disabled {
+  cursor: default;
+}
+
+.gift-box {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 4px solid rgba(0,0,0,0.22);
+  box-shadow:
+    inset 6px 6px 0 rgba(255,255,255,0.2),
+    inset -6px -6px 0 rgba(0,0,0,0.16),
+    4px 4px 0 rgba(0,0,0,0.16);
+}
+
+.gift-ribbon-v,
+.gift-ribbon-h,
+.gift-bow,
+.gift-open-lid {
+  position: absolute;
+  background: #ffd65a;
+}
+
+.gift-ribbon-v {
+  width: 10px;
+  height: 100%;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  box-shadow: inset 2px 0 0 rgba(255,255,255,0.4), inset -2px 0 0 rgba(0,0,0,0.14);
+}
+
+.gift-ribbon-h {
+  height: 10px;
+  width: 100%;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  box-shadow: inset 0 2px 0 rgba(255,255,255,0.4), inset 0 -2px 0 rgba(0,0,0,0.14);
+}
+
+.gift-bow {
+  width: 18px;
+  height: 12px;
+  left: 50%;
+  top: -12px;
+  transform: translateX(-50%);
+  background: #ffd65a;
+  box-shadow:
+    -12px 4px 0 0 #ffd65a,
+    12px 4px 0 0 #ffd65a,
+    0 8px 0 0 rgba(0,0,0,0.14);
+}
+
+.gift-open-lid {
+  display: none;
+  width: 112%;
+  height: 16px;
+  left: -6%;
+  top: -10px;
+  border: 4px solid rgba(0,0,0,0.2);
+  box-shadow: inset 0 4px 0 rgba(255,255,255,0.22);
+}
+
+.gift-red { width: 70px; height: 56px; left: 25px; }
+.gift-red .gift-box { background: #d74649; }
+
+.gift-blue { width: 62px; height: 48px; left: 150px; }
+.gift-blue .gift-box { background: #4aa3ff; }
+.gift-blue .gift-ribbon-v,
+.gift-blue .gift-ribbon-h,
+.gift-blue .gift-bow,
+.gift-blue .gift-open-lid { background: #ffffff; }
+.gift-blue .gift-bow {
+  box-shadow:
+    -12px 4px 0 0 #ffffff,
+    12px 4px 0 0 #ffffff,
+    0 8px 0 0 rgba(0,0,0,0.14);
+}
+
+.gift-green { width: 72px; height: 58px; left: 285px; }
+.gift-green .gift-box { background: #3fb765; }
+.gift-green .gift-ribbon-v,
+.gift-green .gift-ribbon-h,
+.gift-green .gift-bow,
+.gift-green .gift-open-lid { background: #ff8fb1; }
+.gift-green .gift-bow {
+  box-shadow:
+    -12px 4px 0 0 #ff8fb1,
+    12px 4px 0 0 #ff8fb1,
+    0 8px 0 0 rgba(0,0,0,0.14);
+}
+
+/* Caída / apertura */
+.drop-gift {
+  transform: translateY(-420px) scale(0.8);
+  opacity: 0;
+  transition: none;
+}
+
+.drop-gift.dropping {
+  opacity: 1;
+  animation: giftDrop 1.2s cubic-bezier(0.25, 0.65, 0.35, 1) forwards;
+}
+
+.drop-gift.landed {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+  cursor: pointer;
+}
+
+@keyframes giftDrop {
+  0% { transform: translateY(calc(-1 * var(--drop-y, 300px))) scale(0.85); opacity: 1; }
+  72% { transform: translateY(0) scale(1); opacity: 1; }
+  86% { transform: translateY(-14px) scale(1); }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.gift.opened .gift-bow { display: none; }
+
+.gift.opened .gift-open-lid {
+  display: block;
+  animation: giftOpen 0.6s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+}
+
+@keyframes giftOpen {
+  0% { transform: translateY(0); }
+  55% { transform: translateY(-24px); }
+  100% { transform: translateY(-14px); }
+}
+
+.gift.opened .gift-box {
+  animation: giftGlow 0.6s ease forwards;
+}
+
+@keyframes giftGlow {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.3); }
+}
+
+/* Liz en escena 3 */
+.character {
+  position: absolute;
+  bottom: 96px;
+  width: 164px;
+  text-align: center;
+  z-index: 7;
+}
+
+.scene3-girl {
+  left: auto;
+  right: 8%;
+  transform: translateX(0);
+  transition: transform 1.5s cubic-bezier(0.35, 0.05, 0.25, 1);
+}
+
+.girl {
+  width: 100%;
+  height: auto;
+  transform: scaleX(0.88);
+  transform-origin: bottom center;
+  filter: drop-shadow(4px 4px 0 rgba(0,0,0,0.28));
+}
+
+.scene3-girl.walking {
+  animation: walkBob 0.5s ease-in-out infinite;
+}
+
+@keyframes walkBob {
+  0%, 100% { margin-bottom: 0; }
+  50% { margin-bottom: 6px; }
+}
+
+.scene-sign {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  background: #c0392b;
+  color: #fff7d1;
+  padding: 10px 12px;
+  border: 4px solid #f7e7a1;
+  box-shadow: 5px 5px 0 #7a2020;
+  font-size: 10px;
+  z-index: 8;
+}
+
+/* ===================== NARRACIÓN ===================== */
+
+.narration {
+  background: #11163f;
+  border-top: 4px solid #8ea2ff;
+  padding: 18px 20px;
+  margin: 0;
+  width: 100%;
+  min-height: 168px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.narration-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.narration-label {
+  font-size: 9px;
+  color: #ffd65a;
+}
+
+.music-btn {
+  font-size: 8px;
+  padding: 7px 10px;
+  border-width: 3px;
+  box-shadow: 3px 3px 0 rgba(0,0,0,0.35);
+  white-space: nowrap;
+}
+
+.music-btn[aria-pressed="false"] {
+  background: #2b356c;
+  color: #dbe4ff;
+}
+
+.narration-text {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.9;
+  color: #f4f6ff;
+  min-height: 42px;
+  transition: opacity 0.5s steps(4, end);
+}
+
+.narration-text.fade-out {
+  opacity: 0;
+}
+
+.advance-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  z-index: 30;
+}
+
+/* Flecha pixelada grande y visible (sin depender de fuentes) */
+.pixel-arrow {
+  position: relative;
+  display: inline-block;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+}
+
+.pixel-arrow::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 12px;
+  width: 6px;
+  height: 6px;
+  background: currentColor;
+  box-shadow:
+    6px 0 0 currentColor,
+    12px 0 0 currentColor,
+    18px 0 0 currentColor,
+    24px 0 0 currentColor,
+    12px -12px 0 currentColor,
+    12px -6px 0 currentColor,
+    18px -6px 0 currentColor,
+    12px 6px 0 currentColor,
+    18px 6px 0 currentColor,
+    12px 12px 0 currentColor;
+}
+
+/* ===================== BOTONES Y MODAL ===================== */
+
+.pixel-btn {
+  font-family: "Press Start 2P", monospace;
+  font-size: 10px;
+  padding: 12px 14px;
+  border: 4px solid #0a0e2a;
+  cursor: pointer;
+  color: #11163f;
+  background: #dbe4ff;
+  box-shadow: 4px 4px 0 rgba(0,0,0,0.35);
+  text-transform: uppercase;
+}
+
+.pixel-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 rgba(0,0,0,0.35);
+}
+
+.pixel-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 rgba(0,0,0,0.35);
+}
+
+.pixel-btn.secondary {
+  background: #dbe4ff;
+}
+
+.pixel-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+  transform: none;
+  box-shadow: 4px 4px 0 rgba(0,0,0,0.35);
+}
+
+/* Botón de inicio */
+.start-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(9, 12, 34, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 40;
+}
+
+#restart-overlay {
+  background: transparent;
+  pointer-events: none;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 16px;
+}
+
+#restart-overlay .start-btn {
+  pointer-events: auto;
+  font-size: 10px;
+  padding: 12px 16px;
+}
+
+.start-overlay.hidden {
+  display: none;
+}
+
+.start-btn {
+  font-size: 14px;
+  padding: 18px 26px;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(6, 8, 24, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 50;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-card {
+  width: min(520px, 100%);
+  background: #1a1f55;
+  border: 4px solid #ffd65a;
+  box-shadow: 0 0 0 4px #0a0e2a, 8px 8px 0 rgba(0,0,0,0.45);
+  padding: 24px 20px;
+  text-align: center;
+}
+
+.modal-tag {
+  margin: 0 0 10px;
+  font-size: 9px;
+  color: #a9b8ff;
+}
+
+.modal-card h2 {
+  margin: 0 0 16px;
+  font-size: 20px;
+  color: #ffd65a;
+  line-height: 1.5;
+}
+
+.modal-message {
+  font-size: 11px;
+  line-height: 1.9;
+  color: #f4f6ff;
+  margin: 0 0 14px;
+}
+
+.gift-extra {
+  margin: 0 0 18px;
+}
+
+.gift-extra img {
+  display: block;
+  width: min(100%, 320px);
+  max-height: 260px;
+  object-fit: cover;
+  margin: 0 auto;
+  border: 4px solid #ffd65a;
+  box-shadow: 4px 4px 0 rgba(0,0,0,0.25);
+  image-rendering: auto;
+}
+
+.gift-extra audio {
+  width: 100%;
+  max-width: 320px;
+}
+
+.gift-song-title {
+  margin: 0 0 10px;
+  font-size: 9px;
+  color: #ffd65a;
+  line-height: 1.8;
+}
+
+.gift-media-error {
+  margin: 10px 0 0;
+  font-size: 8px;
+  line-height: 1.8;
+  color: #ffb3b3;
+}
+
+.modal-gift-art {
+  display: flex;
+  justify-content: center;
+  margin: 10px 0 18px;
+}
+
+.big-gift {
+  position: relative;
+  width: 120px;
+  height: 110px;
+}
+
+.big-gift-box {
+  position: absolute;
+  bottom: 0;
+  left: 10px;
+  width: 100px;
+  height: 70px;
+  background: #d74649;
+  border: 4px solid rgba(0,0,0,0.2);
+  box-shadow: inset 8px 8px 0 rgba(255,255,255,0.16), inset -8px -8px 0 rgba(0,0,0,0.16);
+}
+
+.big-gift-lid {
+  position: absolute;
+  top: 14px;
+  left: 4px;
+  width: 112px;
+  height: 28px;
+  background: #e85a5d;
+  border: 4px solid rgba(0,0,0,0.2);
+  box-shadow: inset 0 6px 0 rgba(255,255,255,0.18);
+  transform-origin: left bottom;
+  animation: lidPop 1.2s steps(2, end) infinite;
+}
+
+.big-gift-ribbon {
+  position: absolute;
+  left: 54px;
+  top: 14px;
+  width: 12px;
+  height: 96px;
+  background: #ffd65a;
+  box-shadow: inset 3px 0 0 #fff3a6, inset -3px 0 0 #b07818;
+}
+
+.big-gift-ribbon::before {
+  content: "";
+  position: absolute;
+  top: 26px;
+  left: -44px;
+  width: 100px;
+  height: 12px;
+  background: #ffd65a;
+  box-shadow: inset 0 3px 0 #fff3a6, inset 0 -3px 0 #b07818;
+}
+
+@keyframes lidPop {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* ===================== TRANSICIÓN PARALLAX VERTICAL ===================== */
+
+.parallax-transition {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 35;
+  pointer-events: none;
+}
+
+.parallax-layer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+
+/* Fondo lejano: cielo con estrellas cuadradas (se mueve más lento) */
+.parallax-far {
+  background: #0a123f;
+  border-bottom: 12px solid #1b2d6b;
+  box-shadow: inset 0 -36px 0 #12215d;
+}
+
+.parallax-far::before {
+  content: "";
+  position: absolute;
+  top: 12%;
+  left: 8%;
+  width: 6px;
+  height: 6px;
+  background: #fff7a8;
+  box-shadow:
+    68px 34px 0 #fff7a8,
+    140px 82px 0 #ffffff,
+    230px 22px 0 #fff7a8,
+    320px 96px 0 #ffffff,
+    420px 48px 0 #fff7a8;
+}
+
+/* Capa media: franjas de nieve y bloques de árbol */
+.parallax-mid {
+  background: repeating-linear-gradient(0deg, #1b327a 0 24px, #243f7a 24px 48px);
+  border-top: 10px solid #8ea2ff;
+  border-bottom: 10px solid #dbe4ff;
+  box-shadow: inset 0 -28px 0 #2d4d9f;
+}
+
+.parallax-mid::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 24px;
+  height: 24px;
+  background: repeating-linear-gradient(90deg, #dbe4ff 0 16px, transparent 16px 48px);
+  opacity: 0.85;
+}
+
+/* Capa frontal: nieve y copos cuadrados (se mueve más rápido) */
+.parallax-front {
+  background: #dbe4ff;
+  border-top: 8px solid #ffffff;
+  box-shadow: inset 0 24px 0 #ffffff, inset 0 -24px 0 #8ea2ff;
+}
+
+.parallax-front::before {
+  content: "";
+  position: absolute;
+  top: 18%;
+  left: 4%;
+  width: 10px;
+  height: 10px;
+  background: #ffffff;
+  box-shadow:
+    90px 60px 0 #ffffff,
+    180px 20px 0 #ffffff,
+    260px 90px 0 #ffffff,
+    350px 40px 0 #ffffff;
+}
+
+.parallax-transition.running .parallax-far {
+  animation: parallaxFar 0.95s steps(14, end) forwards;
+}
+
+.parallax-transition.running .parallax-mid {
+  animation: parallaxMid 0.95s steps(14, end) forwards;
+}
+
+.parallax-transition.running .parallax-front {
+  animation: parallaxFront 0.95s steps(14, end) forwards;
+}
+
+@keyframes parallaxFar {
+  0% { transform: translateY(70%); }
+  50% { transform: translateY(0); }
+  100% { transform: translateY(-70%); }
+}
+
+@keyframes parallaxMid {
+  0% { transform: translateY(100%); }
+  50% { transform: translateY(0); }
+  100% { transform: translateY(-100%); }
+}
+
+@keyframes parallaxFront {
+  0% { transform: translateY(130%); }
+  50% { transform: translateY(0); }
+  100% { transform: translateY(-130%); }
+}
+
+.story-scene.entering {
+  animation: sceneEnter 0.45s steps(6, end);
+}
+
+@keyframes sceneEnter {
+  0% { transform: translateY(36px); }
+  100% { transform: translateY(0); }
+}
+
+/* ===================== RESPONSIVE ===================== */
+
+@media (max-width: 1150px) {
+  .santa-reading-wrap { width: min(300px, 24vw); left: 12%; }
+  .long-list { left: 42%; width: min(330px, 28vw); }
+  .house-window { width: 170px; height: 130px; right: 40px; top: 30px; }
+}
+
+@media (max-width: 900px) {
+  .letter-card { width: 300px; right: 20px; }
+  .liz-desk-wrap { left: 24%; width: 138px; }
+  .santa-reading-wrap { width: 240px; left: 10%; }
+  .long-list { left: 45%; width: 270px; }
+  .wreath { left: 70px; width: 80px; height: 80px; }
+  .shelf { left: 60px; }
+  .room-tree-wrap { display: none; }
+  .house-tree-wrap { width: 220px; }
+  .house-window { display: none; }
+  .tree-wrap { width: 320px; }
+  .character { width: 130px; }
+}
+
+@media (max-width: 700px) {
+  .scene {
+    min-height: 62vh;
+    height: calc(100vh - 170px);
+  }
+
+  .window { width: 150px; height: 120px; left: 20px; top: 24px; }
+  .poster { left: 184px; top: 40px; width: 74px; height: 90px; }
+
+  .letter-card {
+    width: min(260px, 52vw);
+    right: 10px;
+    top: 16px;
+    height: 280px;
+    padding: 12px;
+  }
+
+  .letter-body { font-size: 7px; height: 195px; line-height: 1.8; }
+  .letter-title { font-size: 8px; }
+
+  .desk {
+    transform: scale(0.8);
+    transform-origin: bottom left;
+    left: 36%;
+  }
+
+  .liz-desk-wrap { width: 110px; left: 8%; }
+  .room-tree-wrap { display: none; }
+  .shelf { display: none; }
+
+  .santa-reading-wrap { width: 190px; left: 6%; bottom: 14%; }
+  .long-list { width: min(210px, 42vw); left: 45%; top: 20px; }
+  .long-list-items p { font-size: 7px; }
+  .wreath { width: 64px; height: 64px; left: 30px; top: 44px; }
+  .house-tree-wrap { width: 190px; right: 6%; bottom: 10%; }
+
+  .tree-wrap { width: 260px; bottom: 96px; }
+  .character { width: 97px; bottom: 96px; }
+  .gifts { transform: translateX(-50%) scale(0.8); transform-origin: bottom center; }
+  .select-gift-msg { font-size: 8px; width: 80%; }
+  .narration-text { font-size: 9px; }
+  .moon { width: 48px; height: 48px; right: 24px; }
+}
+
+@media (max-width: 520px) {
+  .scene {
+    min-height: 58vh;
+    height: calc(100vh - 170px);
+  }
+
+  .window { width: 120px; height: 96px; left: 12px; top: 20px; }
+  .poster { display: none; }
+
+  .letter-card {
+    width: min(210px, 54vw);
+    right: 8px;
+    top: 10px;
+    height: 250px;
+    padding: 10px;
+  }
+  .letter-body { font-size: 6px; height: 170px; line-height: 1.7; }
+  .letter-title { font-size: 7px; margin-bottom: 10px; }
+
+  .desk {
+    transform: scale(0.68);
+    transform-origin: bottom left;
+    left: 38%;
+    bottom: 16%;
+  }
+  .liz-desk-wrap { width: 96px; left: 6%; bottom: 16%; }
+
+  .santa-reading-wrap { width: 160px; left: 4%; bottom: 12%; }
+  .long-list { width: min(185px, 46vw); left: 44%; top: 14px; padding: 10px; }
+  .long-list-title { font-size: 7px; }
+  .long-list-items p { font-size: 6px; line-height: 1.7; }
+  .wreath { width: 56px; height: 56px; left: 20px; top: 16px; }
+  .shelf { display: none; }
+  .house-window { display: none; }
+  .room-tree-wrap { display: none; }
+  .house-tree-wrap { display: none; }
+
+  .sleigh-wrap { width: 200px; top: 56px; }
+  .tree-wrap { width: 150px; bottom: 100px; }
+  .scene3-girl { width: 70px; bottom: 100px; right: 2%; }
+  .gifts { bottom: 40px; transform: translateX(-50%) scale(0.6); transform-origin: bottom center; }
+  .select-gift-msg { font-size: 7px; width: 86%; padding: 10px 12px; }
+  .narration { padding: 14px 14px; min-height: 150px; }
+  .narration-text { font-size: 8px; line-height: 1.8; min-height: 36px; }
+  .pixel-btn { font-size: 8px; padding: 10px 12px; }
+  .start-btn { font-size: 12px; padding: 14px 20px; }
+  .moon { width: 38px; height: 38px; right: 16px; top: 26px; }
+  .scene-sign { display: none; }
+}
+
+@media (max-width: 400px) {
+  .scene {
+    min-height: 54vh;
+    height: calc(100vh - 165px);
+  }
+  .letter-card {
+    width: min(185px, 56vw);
+    height: 235px;
+  }
+  .letter-body { height: 155px; }
+  .desk { transform: scale(0.58); left: 38%; }
+  .liz-desk-wrap { width: 84px; left: 6%; }
+  .santa-reading-wrap { width: 140px; left: 2%; }
+  .long-list { width: min(170px, 48vw); left: 47%; }
+  .tree-wrap { width: 130px; }
+  .scene3-girl { width: 66px; }
+  .gifts { transform: translateX(-50%) scale(0.56); }
+  .narration-label { font-size: 7px; }
+  .music-btn { font-size: 7px; padding: 6px 8px; }
+}

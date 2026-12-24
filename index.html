@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Navidad Pixelada</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page">
+    <main class="scene-panel">
+      <div class="scene" id="scene" aria-label="Escena navideña pixelada" role="img">
+
+        <!-- ================= ESCENA 1: HABITACIÓN DE LIZ ================= -->
+        <section class="story-scene active" id="scene-1">
+          <div class="room">
+            <div class="room-wall">
+              <div class="window">
+                <div class="window-sky">
+                  <div class="win-star ws1"></div>
+                  <div class="win-star ws2"></div>
+                  <div class="win-star ws3"></div>
+                  <div class="win-snow"></div>
+                </div>
+                <div class="window-frame-x"></div>
+                <div class="window-frame-y"></div>
+                <div class="window-sill"></div>
+              </div>
+
+              <div class="poster">
+                <svg class="pixel-art poster-art" viewBox="0 0 32 40" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-label="Póster de un árbol">
+                  <rect x="2" y="2" width="28" height="36" fill="#7dbb7a"/>
+                  <rect x="4" y="4" width="24" height="32" fill="#f3eddc"/>
+                  <rect x="6" y="6" width="20" height="2" fill="#d8c38a"/>
+                  <rect x="14" y="8" width="4" height="4" fill="#ffd84a"/>
+                  <rect x="12" y="12" width="8" height="4" fill="#2f9a57"/>
+                  <rect x="10" y="16" width="12" height="4" fill="#25814a"/>
+                  <rect x="8" y="20" width="16" height="4" fill="#2f9a57"/>
+                  <rect x="6" y="24" width="20" height="4" fill="#25814a"/>
+                  <rect x="10" y="28" width="12" height="4" fill="#1f6f3f"/>
+                  <rect x="14" y="32" width="4" height="4" fill="#7a4a22"/>
+                  <rect x="12" y="14" width="2" height="2" fill="#ff6f61"/>
+                  <rect x="20" y="22" width="2" height="2" fill="#6ee7ff"/>
+                  <rect x="10" y="26" width="2" height="2" fill="#ffd84a"/>
+                </svg>
+              </div>
+            </div>
+            <div class="room-floor">
+              <div class="floor-rug"></div>
+            </div>
+
+            <!-- Árbol de Navidad (mismo sprite que la escena final) -->
+            <div class="room-tree-wrap">
+              <svg class="pixel-art tree" viewBox="0 0 112 128" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-label="Árbol de Navidad">
+                <!-- estrella -->
+                <rect x="52" y="2" width="8" height="4" fill="#b07818"/>
+                <rect x="48" y="6" width="16" height="4" fill="#ffd65a"/>
+                <rect x="44" y="10" width="24" height="6" fill="#ffd65a"/>
+                <rect x="48" y="16" width="16" height="4" fill="#ffe98a"/>
+                <rect x="52" y="20" width="8" height="4" fill="#fff3a6"/>
+
+                <!-- contorno del árbol -->
+                <rect x="50" y="24" width="12" height="6" fill="#0d4a2b"/>
+                <rect x="46" y="30" width="20" height="6" fill="#0d4a2b"/>
+                <rect x="44" y="36" width="24" height="6" fill="#0d4a2b"/>
+                <rect x="40" y="42" width="32" height="6" fill="#0d4a2b"/>
+                <rect x="38" y="48" width="36" height="6" fill="#0d4a2b"/>
+                <rect x="34" y="54" width="44" height="6" fill="#0d4a2b"/>
+                <rect x="32" y="60" width="48" height="6" fill="#0d4a2b"/>
+                <rect x="28" y="66" width="56" height="6" fill="#0d4a2b"/>
+                <rect x="26" y="72" width="60" height="6" fill="#0d4a2b"/>
+                <rect x="22" y="78" width="68" height="6" fill="#0d4a2b"/>
+                <rect x="20" y="84" width="72" height="6" fill="#0d4a2b"/>
+                <rect x="16" y="90" width="80" height="8" fill="#0d4a2b"/>
+                <rect x="20" y="98" width="72" height="6" fill="#0d4a2b"/>
+
+                <!-- hojas -->
+                <rect x="52" y="24" width="8" height="6" fill="#45b86b"/>
+                <rect x="48" y="30" width="16" height="6" fill="#2c9a58"/>
+                <rect x="46" y="36" width="20" height="6" fill="#2c9a58"/>
+                <rect x="42" y="42" width="28" height="6" fill="#2c9a58"/>
+                <rect x="40" y="48" width="32" height="6" fill="#1a7442"/>
+                <rect x="36" y="54" width="40" height="6" fill="#2c9a58"/>
+                <rect x="34" y="60" width="44" height="6" fill="#1a7442"/>
+                <rect x="30" y="66" width="52" height="6" fill="#2c9a58"/>
+                <rect x="28" y="72" width="56" height="6" fill="#1a7442"/>
+                <rect x="24" y="78" width="64" height="6" fill="#2c9a58"/>
+                <rect x="22" y="84" width="68" height="6" fill="#1a7442"/>
+                <rect x="18" y="90" width="76" height="8" fill="#2c9a58"/>
+                <rect x="22" y="98" width="68" height="6" fill="#1a7442"/>
+
+                <!-- brillos -->
+                <rect x="54" y="24" width="4" height="4" fill="#6ed889"/>
+                <rect x="48" y="32" width="6" height="4" fill="#45b86b"/>
+                <rect x="42" y="44" width="8" height="4" fill="#45b86b"/>
+                <rect x="36" y="56" width="8" height="4" fill="#45b86b"/>
+                <rect x="30" y="68" width="10" height="4" fill="#45b86b"/>
+                <rect x="24" y="80" width="12" height="4" fill="#45b86b"/>
+                <rect x="20" y="92" width="14" height="4" fill="#45b86b"/>
+                <rect x="82" y="52" width="4" height="4" fill="#125a32"/>
+                <rect x="88" y="72" width="4" height="4" fill="#125a32"/>
+                <rect x="92" y="90" width="4" height="4" fill="#125a32"/>
+
+                <!-- nieve en ramas -->
+                <rect x="46" y="34" width="8" height="2" fill="#dff3ff"/>
+                <rect x="38" y="50" width="10" height="2" fill="#dff3ff"/>
+                <rect x="32" y="64" width="12" height="2" fill="#dff3ff"/>
+                <rect x="24" y="82" width="14" height="2" fill="#dff3ff"/>
+                <rect x="18" y="96" width="16" height="2" fill="#dff3ff"/>
+
+                <!-- guirnalda escalonada -->
+                <rect x="50" y="30" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="54" y="34" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="58" y="38" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="46" y="40" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="50" y="44" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="54" y="48" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="58" y="52" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="62" y="56" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="38" y="58" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="42" y="62" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="46" y="66" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="50" y="70" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="54" y="74" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="58" y="78" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="62" y="82" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="66" y="86" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="30" y="72" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="34" y="76" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="38" y="80" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="42" y="84" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="46" y="88" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="50" y="92" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="70" y="90" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="66" y="94" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="62" y="98" width="4" height="2" fill="#d7f7ff"/>
+
+                <!-- adornos -->
+                <rect x="48" y="40" width="6" height="6" fill="#9e2f37"/>
+                <rect x="50" y="40" width="2" height="2" fill="#ff9b8f"/>
+                <rect x="66" y="52" width="6" height="6" fill="#8ad7ff"/>
+                <rect x="68" y="52" width="2" height="2" fill="#d7f7ff"/>
+                <rect x="38" y="66" width="6" height="6" fill="#ffd65a"/>
+                <rect x="40" y="66" width="2" height="2" fill="#fff3a6"/>
+                <rect x="76" y="76" width="6" height="6" fill="#ff8fb1"/>
+                <rect x="78" y="76" width="2" height="2" fill="#ffd0dd"/>
+                <rect x="28" y="88" width="6" height="6" fill="#6ee7ff"/>
+                <rect x="30" y="88" width="2" height="2" fill="#d7f7ff"/>
+                <rect x="86" y="94" width="6" height="6" fill="#ffd65a"/>
+                <rect x="88" y="94" width="2" height="2" fill="#fff3a6"/>
+
+                <!-- luces intermitentes -->
+                <rect class="light light-a" x="56" y="44" width="4" height="4" fill="#ff6f61"/>
+                <rect class="light light-b" x="42" y="56" width="4" height="4" fill="#6ee7ff"/>
+                <rect class="light light-c" x="72" y="64" width="4" height="4" fill="#ffd84a"/>
+                <rect class="light light-a" x="34" y="78" width="4" height="4" fill="#ff9cf5"/>
+                <rect class="light light-b" x="82" y="84" width="4" height="4" fill="#9dff8a"/>
+                <rect class="light light-c" x="24" y="96" width="4" height="4" fill="#ffd84a"/>
+                <rect class="light light-a" x="58" y="96" width="4" height="4" fill="#ff5d73"/>
+                <rect class="light light-b" x="76" y="98" width="4" height="4" fill="#6ee7ff"/>
+
+                <!-- tronco -->
+                <rect x="48" y="104" width="16" height="8" fill="#5a3418"/>
+                <rect x="46" y="112" width="20" height="8" fill="#7a4a22"/>
+                <rect x="50" y="112" width="4" height="8" fill="#9c6336"/>
+                <rect x="44" y="120" width="24" height="4" fill="#5a3418"/>
+              </svg>
+            </div>
+
+            <!-- Escritorio -->
+            <div class="desk">
+              <div class="desk-top"></div>
+              <div class="desk-edge"></div>
+              <div class="desk-leg dl"></div>
+              <div class="desk-leg dr"></div>
+
+              <!-- Sobre en la mesa (listo para enviar) -->
+              <div class="desk-envelope flying-letter" id="flying-letter">
+                <div class="env-body"></div>
+                <div class="env-paper" id="env-paper"></div>
+                <div class="env-flap"></div>
+              </div>
+            </div>
+
+            <!-- Liz (de pie, junto al escritorio) -->
+            <div class="liz-desk-wrap">
+              <svg class="pixel-art liz-desk" viewBox="0 0 64 72" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-label="Liz">
+                <!-- pelo (cabeza un poco más pequeña) -->
+                <rect x="20" y="6" width="24" height="4" fill="#161522"/>
+                <rect x="16" y="10" width="32" height="6" fill="#161522"/>
+                <rect x="14" y="16" width="8" height="18" fill="#161522"/>
+                <rect x="42" y="16" width="8" height="16" fill="#161522"/>
+                <rect x="20" y="8" width="24" height="2" fill="#242330"/>
+                <rect x="18" y="10" width="28" height="4" fill="#242330"/>
+                <rect x="16" y="16" width="6" height="16" fill="#242330"/>
+                <rect x="44" y="16" width="6" height="14" fill="#242330"/>
+                <rect x="22" y="8" width="10" height="2" fill="#4a4456"/>
+                <rect x="18" y="12" width="6" height="2" fill="#4a4456"/>
+                <rect x="46" y="20" width="2" height="8" fill="#4a4456"/>
+
+                <!-- cara -->
+                <rect x="20" y="14" width="24" height="16" fill="#d69b78"/>
+                <rect x="22" y="14" width="20" height="14" fill="#f2c49f"/>
+                <rect x="22" y="14" width="12" height="4" fill="#ffe0b8"/>
+                <rect x="38" y="18" width="4" height="8" fill="#d69b78"/>
+                <rect x="20" y="12" width="24" height="4" fill="#242330"/>
+                <rect x="26" y="16" width="6" height="2" fill="#242330"/>
+                <rect x="36" y="16" width="4" height="2" fill="#242330"/>
+                <rect x="25" y="20" width="2" height="3" fill="#2f2a38"/>
+                <rect x="36" y="20" width="2" height="3" fill="#2f2a38"/>
+                <rect x="25" y="20" width="1" height="1" fill="#ffffff"/>
+                <rect x="36" y="20" width="1" height="1" fill="#ffffff"/>
+                <rect x="29" y="24" width="4" height="2" fill="#f2a6a6"/>
+                <rect x="30" y="27" width="2" height="1" fill="#b96b6b"/>
+
+                <!-- cuello -->
+                <rect x="29" y="30" width="6" height="4" fill="#d69b78"/>
+
+                <!-- casaca -->
+                <rect x="22" y="32" width="22" height="6" fill="#3b2a24"/>
+                <rect x="16" y="38" width="32" height="18" fill="#3b2a24"/>
+                <rect x="22" y="34" width="22" height="4" fill="#9b6745"/>
+                <rect x="18" y="38" width="28" height="16" fill="#8a5b3c"/>
+                <rect x="20" y="40" width="4" height="14" fill="#b47b52"/>
+                <rect x="42" y="40" width="4" height="14" fill="#65402b"/>
+                <rect x="25" y="34" width="5" height="4" fill="#65402b"/>
+                <rect x="35" y="34" width="5" height="4" fill="#65402b"/>
+                <rect x="31" y="36" width="3" height="18" fill="#5f371d"/>
+                <rect x="32" y="38" width="1" height="2" fill="#d4a46f"/>
+                <rect x="32" y="42" width="1" height="2" fill="#d4a46f"/>
+                <rect x="32" y="46" width="1" height="2" fill="#d4a46f"/>
+                <rect x="20" y="48" width="6" height="5" fill="#65402b"/>
+                <rect x="40" y="48" width="6" height="5" fill="#65402b"/>
+
+                <!-- brazos -->
+                <rect x="10" y="38" width="8" height="14" fill="#3b2a24"/>
+                <rect x="12" y="38" width="6" height="12" fill="#8a5b3c"/>
+                <rect x="14" y="38" width="2" height="10" fill="#b47b52"/>
+                <rect x="46" y="38" width="8" height="14" fill="#3b2a24"/>
+                <rect x="46" y="38" width="6" height="12" fill="#65402b"/>
+                <rect x="10" y="50" width="8" height="4" fill="#d69b78"/>
+                <rect x="46" y="50" width="8" height="4" fill="#d69b78"/>
+
+                <!-- lápiz en la mano -->
+                <rect x="54" y="50" width="8" height="3" fill="#f4c542"/>
+                <rect x="54" y="52" width="8" height="1" fill="#c89a2a"/>
+                <rect x="62" y="50" width="2" height="3" fill="#f2c9a0"/>
+                <rect x="64" y="51" width="1" height="1" fill="#6b4a3a"/>
+
+                <!-- pantalón negro -->
+                <rect x="20" y="56" width="24" height="6" fill="#171725"/>
+                <rect x="20" y="62" width="9" height="8" fill="#2b2b3a"/>
+                <rect x="35" y="62" width="9" height="8" fill="#2b2b3a"/>
+                <rect x="22" y="62" width="2" height="6" fill="#45455a"/>
+                <rect x="37" y="62" width="2" height="6" fill="#45455a"/>
+                <rect x="29" y="56" width="6" height="6" fill="#1f1f2e"/>
+
+                <!-- zapatos -->
+                <rect x="18" y="68" width="12" height="3" fill="#11111a"/>
+                <rect x="34" y="68" width="12" height="3" fill="#11111a"/>
+              </svg>
+            </div>
+
+            <!-- Carta que se escribe -->
+            <div class="letter-card" id="letter-card">
+              <div class="letter-title">CARTA PARA SANTA</div>
+              <div class="letter-body" id="letter-body"></div>
+            </div>
+
+
+          </div>
+        </section>
+
+        <!-- ================= ESCENA 2: CASA DE SANTA ================= -->
+        <section class="story-scene" id="scene-2">
+          <div class="santa-house">
+            <div class="house-wall">
+              <div class="house-window">
+                <div class="house-window-glow"></div>
+                <div class="window-frame-x"></div>
+                <div class="window-frame-y"></div>
+                <div class="house-sill"></div>
+              </div>
+
+              <div class="wreath">
+                <svg class="pixel-art wreath-art" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-label="Corona navideña">
+                  <rect x="10" y="2" width="12" height="4" fill="#1c5d34"/>
+                  <rect x="6" y="6" width="20" height="4" fill="#1c5d34"/>
+                  <rect x="4" y="10" width="4" height="12" fill="#1c5d34"/>
+                  <rect x="24" y="10" width="4" height="12" fill="#1c5d34"/>
+                  <rect x="6" y="22" width="20" height="4" fill="#1c5d34"/>
+                  <rect x="10" y="26" width="12" height="4" fill="#1c5d34"/>
+                  <rect x="12" y="4" width="8" height="4" fill="#2f8f4f"/>
+                  <rect x="8" y="8" width="16" height="4" fill="#2f8f4f"/>
+                  <rect x="6" y="12" width="4" height="8" fill="#2f8f4f"/>
+                  <rect x="22" y="12" width="4" height="8" fill="#2f8f4f"/>
+                  <rect x="8" y="20" width="16" height="4" fill="#2f8f4f"/>
+                  <rect x="12" y="24" width="8" height="4" fill="#2f8f4f"/>
+                  <rect x="12" y="8" width="4" height="4" fill="#45b86b"/>
+                  <rect x="22" y="16" width="4" height="4" fill="#45b86b"/>
+                  <rect x="8" y="18" width="4" height="4" fill="#45b86b"/>
+                  <rect x="16" y="26" width="4" height="4" fill="#d74649"/>
+                  <rect x="10" y="26" width="4" height="4" fill="#ffd65a"/>
+                  <rect x="12" y="4" width="4" height="4" fill="#ff6f61"/>
+                </svg>
+              </div>
+
+              <div class="shelf">
+                <div class="shelf-board"></div>
+                <div class="shelf-book sb1"></div>
+                <div class="shelf-book sb2"></div>
+                <div class="shelf-book sb3"></div>
+                <div class="shelf-book sb4"></div>
+              </div>
+            </div>
+            <div class="house-floor"></div>
+
+            <!-- Árbol de Navidad (mismo sprite que la escena final) -->
+            <div class="house-tree-wrap">
+              <svg class="pixel-art tree" viewBox="0 0 112 128" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-label="Árbol de Navidad">
+                <!-- estrella -->
+                <rect x="52" y="2" width="8" height="4" fill="#b07818"/>
+                <rect x="48" y="6" width="16" height="4" fill="#ffd65a"/>
+                <rect x="44" y="10" width="24" height="6" fill="#ffd65a"/>
+                <rect x="48" y="16" width="16" height="4" fill="#ffe98a"/>
+                <rect x="52" y="20" width="8" height="4" fill="#fff3a6"/>
+
+                <!-- contorno del árbol -->
+                <rect x="50" y="24" width="12" height="6" fill="#0d4a2b"/>
+                <rect x="46" y="30" width="20" height="6" fill="#0d4a2b"/>
+                <rect x="44" y="36" width="24" height="6" fill="#0d4a2b"/>
+                <rect x="40" y="42" width="32" height="6" fill="#0d4a2b"/>
+                <rect x="38" y="48" width="36" height="6" fill="#0d4a2b"/>
+                <rect x="34" y="54" width="44" height="6" fill="#0d4a2b"/>
+                <rect x="32" y="60" width="48" height="6" fill="#0d4a2b"/>
+                <rect x="28" y="66" width="56" height="6" fill="#0d4a2b"/>
+                <rect x="26" y="72" width="60" height="6" fill="#0d4a2b"/>
+                <rect x="22" y="78" width="68" height="6" fill="#0d4a2b"/>
+                <rect x="20" y="84" width="72" height="6" fill="#0d4a2b"/>
+                <rect x="16" y="90" width="80" height="8" fill="#0d4a2b"/>
+                <rect x="20" y="98" width="72" height="6" fill="#0d4a2b"/>
+
+                <!-- hojas -->
+                <rect x="52" y="24" width="8" height="6" fill="#45b86b"/>
+                <rect x="48" y="30" width="16" height="6" fill="#2c9a58"/>
+                <rect x="46" y="36" width="20" height="6" fill="#2c9a58"/>
+                <rect x="42" y="42" width="28" height="6" fill="#2c9a58"/>
+                <rect x="40" y="48" width="32" height="6" fill="#1a7442"/>
+                <rect x="36" y="54" width="40" height="6" fill="#2c9a58"/>
+                <rect x="34" y="60" width="44" height="6" fill="#1a7442"/>
+                <rect x="30" y="66" width="52" height="6" fill="#2c9a58"/>
+                <rect x="28" y="72" width="56" height="6" fill="#1a7442"/>
+                <rect x="24" y="78" width="64" height="6" fill="#2c9a58"/>
+                <rect x="22" y="84" width="68" height="6" fill="#1a7442"/>
+                <rect x="18" y="90" width="76" height="8" fill="#2c9a58"/>
+                <rect x="22" y="98" width="68" height="6" fill="#1a7442"/>
+
+                <!-- brillos -->
+                <rect x="54" y="24" width="4" height="4" fill="#6ed889"/>
+                <rect x="48" y="32" width="6" height="4" fill="#45b86b"/>
+                <rect x="42" y="44" width="8" height="4" fill="#45b86b"/>
+                <rect x="36" y="56" width="8" height="4" fill="#45b86b"/>
+                <rect x="30" y="68" width="10" height="4" fill="#45b86b"/>
+                <rect x="24" y="80" width="12" height="4" fill="#45b86b"/>
+                <rect x="20" y="92" width="14" height="4" fill="#45b86b"/>
+                <rect x="82" y="52" width="4" height="4" fill="#125a32"/>
+                <rect x="88" y="72" width="4" height="4" fill="#125a32"/>
+                <rect x="92" y="90" width="4" height="4" fill="#125a32"/>
+
+                <!-- nieve en ramas -->
+                <rect x="46" y="34" width="8" height="2" fill="#dff3ff"/>
+                <rect x="38" y="50" width="10" height="2" fill="#dff3ff"/>
+                <rect x="32" y="64" width="12" height="2" fill="#dff3ff"/>
+                <rect x="24" y="82" width="14" height="2" fill="#dff3ff"/>
+                <rect x="18" y="96" width="16" height="2" fill="#dff3ff"/>
+
+                <!-- guirnalda escalonada -->
+                <rect x="50" y="30" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="54" y="34" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="58" y="38" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="46" y="40" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="50" y="44" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="54" y="48" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="58" y="52" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="62" y="56" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="38" y="58" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="42" y="62" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="46" y="66" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="50" y="70" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="54" y="74" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="58" y="78" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="62" y="82" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="66" y="86" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="30" y="72" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="34" y="76" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="38" y="80" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="42" y="84" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="46" y="88" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="50" y="92" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="70" y="90" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="66" y="94" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="62" y="98" width="4" height="2" fill="#d7f7ff"/>
+
+                <!-- adornos -->
+                <rect x="48" y="40" width="6" height="6" fill="#9e2f37"/>
+                <rect x="50" y="40" width="2" height="2" fill="#ff9b8f"/>
+                <rect x="66" y="52" width="6" height="6" fill="#8ad7ff"/>
+                <rect x="68" y="52" width="2" height="2" fill="#d7f7ff"/>
+                <rect x="38" y="66" width="6" height="6" fill="#ffd65a"/>
+                <rect x="40" y="66" width="2" height="2" fill="#fff3a6"/>
+                <rect x="76" y="76" width="6" height="6" fill="#ff8fb1"/>
+                <rect x="78" y="76" width="2" height="2" fill="#ffd0dd"/>
+                <rect x="28" y="88" width="6" height="6" fill="#6ee7ff"/>
+                <rect x="30" y="88" width="2" height="2" fill="#d7f7ff"/>
+                <rect x="86" y="94" width="6" height="6" fill="#ffd65a"/>
+                <rect x="88" y="94" width="2" height="2" fill="#fff3a6"/>
+
+                <!-- luces intermitentes -->
+                <rect class="light light-a" x="56" y="44" width="4" height="4" fill="#ff6f61"/>
+                <rect class="light light-b" x="42" y="56" width="4" height="4" fill="#6ee7ff"/>
+                <rect class="light light-c" x="72" y="64" width="4" height="4" fill="#ffd84a"/>
+                <rect class="light light-a" x="34" y="78" width="4" height="4" fill="#ff9cf5"/>
+                <rect class="light light-b" x="82" y="84" width="4" height="4" fill="#9dff8a"/>
+                <rect class="light light-c" x="24" y="96" width="4" height="4" fill="#ffd84a"/>
+                <rect class="light light-a" x="58" y="96" width="4" height="4" fill="#ff5d73"/>
+                <rect class="light light-b" x="76" y="98" width="4" height="4" fill="#6ee7ff"/>
+
+                <!-- tronco -->
+                <rect x="48" y="104" width="16" height="8" fill="#5a3418"/>
+                <rect x="46" y="112" width="20" height="8" fill="#7a4a22"/>
+                <rect x="50" y="112" width="4" height="8" fill="#9c6336"/>
+                <rect x="44" y="120" width="24" height="4" fill="#5a3418"/>
+              </svg>
+            </div>
+
+            <!-- Santa leyendo -->
+            <div class="santa-reading-wrap" id="santa-reading-wrap">
+              <div class="surprise-mark hidden" id="surprise-mark">¡!</div>
+              <svg class="pixel-art santa-reading" viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-label="Santa leyendo carta">
+                <!-- contorno del gorro -->
+                <rect x="30" y="2" width="6" height="6" fill="#ffffff"/>
+                <rect x="18" y="6" width="14" height="4" fill="#7d2029"/>
+                <rect x="16" y="10" width="18" height="6" fill="#7d2029"/>
+                <rect x="12" y="16" width="24" height="6" fill="#7d2029"/>
+                <!-- gorro -->
+                <rect x="20" y="6" width="10" height="4" fill="#d74649"/>
+                <rect x="18" y="10" width="14" height="6" fill="#d74649"/>
+                <rect x="14" y="16" width="20" height="6" fill="#d74649"/>
+                <rect x="14" y="14" width="20" height="2" fill="#f06862"/>
+                <rect x="32" y="2" width="4" height="4" fill="#ffffff"/>
+
+                <!-- contorno cara -->
+                <rect x="14" y="20" width="24" height="18" fill="#a95d58"/>
+                <rect x="16" y="22" width="20" height="14" fill="#f2c49f"/>
+                <rect x="16" y="22" width="10" height="4" fill="#ffe0b8"/>
+                <rect x="32" y="26" width="4" height="8" fill="#d69b78"/>
+
+                <!-- franja blanca del gorro, por delante de la cara -->
+                <rect x="12" y="20" width="24" height="4" fill="#ffffff"/>
+                <rect x="14" y="20" width="20" height="2" fill="#d8e4ff"/>
+
+                <!-- ojos normales -->
+                <g id="santa-eyes-normal">
+                  <rect x="20" y="26" width="2" height="4" fill="#2f2a38"/>
+                  <rect x="30" y="26" width="2" height="4" fill="#2f2a38"/>
+                  <rect x="20" y="26" width="1" height="1" fill="#ffffff"/>
+                  <rect x="30" y="26" width="1" height="1" fill="#ffffff"/>
+                </g>
+
+                <!-- ojos sorprendidos -->
+                <g id="santa-eyes-surprised" class="hidden">
+                  <rect x="18" y="24" width="6" height="6" fill="#ffffff"/>
+                  <rect x="28" y="24" width="6" height="6" fill="#ffffff"/>
+                  <rect x="20" y="26" width="2" height="3" fill="#2f2a38"/>
+                  <rect x="30" y="26" width="2" height="3" fill="#2f2a38"/>
+                </g>
+
+                <rect x="26" y="28" width="4" height="4" fill="#d69b78"/>
+                <rect x="26" y="28" width="2" height="2" fill="#f2c49f"/>
+                <rect x="20" y="32" width="2" height="2" fill="#f2a6a6"/>
+                <rect x="30" y="32" width="2" height="2" fill="#f2a6a6"/>
+
+                <!-- bocas -->
+                <rect id="santa-mouth-normal" x="24" y="33" width="6" height="2" fill="#8a3a3a"/>
+                <rect id="santa-mouth-surprised" class="hidden" x="25" y="32" width="4" height="4" fill="#7a2f35"/>
+
+                <!-- barba y bigote -->
+                <rect x="12" y="34" width="28" height="6" fill="#d8e4ff"/>
+                <rect x="14" y="40" width="24" height="6" fill="#ffffff"/>
+                <rect x="18" y="46" width="16" height="4" fill="#f0f5ff"/>
+                <rect x="20" y="32" width="8" height="4" fill="#ffffff"/>
+                <rect x="28" y="32" width="8" height="4" fill="#ffffff"/>
+                <rect x="24" y="34" width="8" height="2" fill="#d8e4ff"/>
+
+                <!-- cuerpo -->
+                <rect x="12" y="44" width="28" height="6" fill="#7d2029"/>
+                <rect x="8" y="50" width="36" height="10" fill="#7d2029"/>
+                <rect x="12" y="46" width="28" height="4" fill="#d74649"/>
+                <rect x="14" y="46" width="6" height="4" fill="#f06862"/>
+                <rect x="32" y="46" width="4" height="4" fill="#a92f38"/>
+                <rect x="10" y="50" width="32" height="2" fill="#ffffff"/>
+                <rect x="8" y="56" width="36" height="2" fill="#2f2a38"/>
+                <rect x="24" y="54" width="6" height="6" fill="#ffd65a"/>
+                <rect x="26" y="56" width="2" height="2" fill="#8a5a1f"/>
+
+                <!-- brazos -->
+                <rect x="4" y="48" width="6" height="10" fill="#7d2029"/>
+                <rect x="42" y="48" width="6" height="10" fill="#7d2029"/>
+                <rect x="4" y="46" width="6" height="4" fill="#d74649"/>
+                <rect x="42" y="46" width="6" height="4" fill="#d74649"/>
+                <rect x="4" y="58" width="6" height="4" fill="#f2c49f"/>
+                <rect x="42" y="58" width="6" height="4" fill="#f2c49f"/>
+
+                <!-- piernas -->
+                <rect x="14" y="60" width="8" height="6" fill="#7d2029"/>
+                <rect x="30" y="60" width="8" height="6" fill="#7d2029"/>
+                <rect x="14" y="60" width="8" height="2" fill="#d74649"/>
+                <rect x="30" y="60" width="8" height="2" fill="#d74649"/>
+
+                <!-- la carta llega volando desde Liz y se queda en sus manos -->
+
+                <!-- botas -->
+                <rect x="12" y="66" width="10" height="4" fill="#3a2a1a"/>
+                <rect x="30" y="66" width="10" height="4" fill="#3a2a1a"/>
+              </svg><
+            </div>
+
+            <!-- Lista larga -->
+            <div class="long-list hidden" id="long-list">
+              <div class="long-list-title">CARTA DE LIZ</div>
+              <div class="long-list-items">
+                <p>Este año he sido muy buena y me gustaría pedirte algunos regalos:</p>
+                <p>1. 〰〰〰 〰 〰〰〰〰〰</p>
+                <p>2. 〰〰〰〰〰〰</p>
+                <p>3. 〰〰〰〰〰〰 〰〰</p>
+                <p>4. 〰〰 〰〰〰 〰〰〰</p>
+                <p>5. 〰〰〰〰〰</p>
+                <p>6. 〰〰〰〰 〰〰〰〰 〰〰</p>
+                <p>7. 〰〰〰〰〰〰</p>
+                <p>8. 〰〰〰 〰〰〰〰〰</p>
+                <p>&nbsp;</p>
+                <p>Atte: Liz</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= ESCENA 3: NOCHE NEVADA ================= -->
+        <section class="story-scene" id="scene-3">
+          <div class="night-scene">
+            <div class="sky">
+              <div class="star s1"></div>
+              <div class="star s2"></div>
+              <div class="star s3"></div>
+              <div class="star s4"></div>
+              <div class="star s5"></div>
+              <svg class="pixel-art moon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-label="Luna">
+                <rect x="4" y="2" width="8" height="2" fill="#fff3a6"/>
+                <rect x="2" y="4" width="10" height="2" fill="#fff3a6"/>
+                <rect x="2" y="6" width="12" height="4" fill="#fff3a6"/>
+                <rect x="4" y="10" width="8" height="2" fill="#fff3a6"/>
+                <rect x="6" y="2" width="6" height="2" fill="#d9d28e"/>
+                <rect x="8" y="4" width="6" height="2" fill="#d9d28e"/>
+                <rect x="10" y="6" width="4" height="4" fill="#d9d28e"/>
+                <rect x="8" y="10" width="4" height="2" fill="#d9d28e"/>
+              </svg>
+            </div>
+
+            <div class="snow-layer" id="snow-layer" aria-hidden="true"></div>
+
+            <div class="ground">
+              <div class="snow-hill hill-left"></div>
+              <div class="snow-hill hill-right"></div>
+            </div>
+
+            <!-- Trineo de Santa -->
+            <div class="sleigh-wrap" id="sleigh-wrap">
+              <svg class="pixel-art sleigh" viewBox="0 0 128 64" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-label="Santa en trineo">
+                <!-- reno contorno -->
+                <rect x="4" y="24" width="18" height="12" fill="#5a3524"/>
+                <rect x="2" y="20" width="10" height="8" fill="#5a3524"/>
+                <rect x="6" y="16" width="4" height="6" fill="#5a3524"/>
+                <rect x="12" y="16" width="4" height="6" fill="#5a3524"/>
+                <rect x="4" y="34" width="18" height="4" fill="#5a3524"/>
+                <!-- reno -->
+                <rect x="6" y="24" width="14" height="10" fill="#b07a4a"/>
+                <rect x="4" y="20" width="10" height="8" fill="#c28b5a"/>
+                <rect x="6" y="18" width="4" height="4" fill="#d6a06a"/>
+                <rect x="8" y="14" width="2" height="6" fill="#8a5a3a"/>
+                <rect x="14" y="14" width="2" height="6" fill="#8a5a3a"/>
+                <rect x="6" y="10" width="2" height="6" fill="#8a5a3a"/>
+                <rect x="16" y="10" width="2" height="6" fill="#8a5a3a"/>
+                <rect x="12" y="22" width="2" height="2" fill="#2f2a38"/>
+                <rect x="14" y="26" width="4" height="2" fill="#d74649"/>
+                <rect x="18" y="24" width="2" height="2" fill="#ffd65a"/>
+                <rect x="8" y="34" width="2" height="10" fill="#8a5a3a"/>
+                <rect x="16" y="34" width="2" height="10" fill="#8a5a3a"/>
+                <rect x="6" y="42" width="6" height="2" fill="#6d452d"/>
+                <rect x="14" y="42" width="6" height="2" fill="#6d452d"/>
+                <rect x="6" y="28" width="14" height="2" fill="#8a5a3a"/>
+
+                <!-- riendas -->
+                <rect x="20" y="30" width="28" height="2" fill="#d8b07a"/>
+                <rect x="20" y="36" width="24" height="2" fill="#d8b07a"/>
+                <rect x="44" y="28" width="4" height="10" fill="#c89a6a"/>
+
+                <!-- trineo contorno -->
+                <rect x="46" y="38" width="60" height="12" fill="#5a1f27"/>
+                <rect x="42" y="42" width="68" height="8" fill="#5a1f27"/>
+                <rect x="44" y="32" width="48" height="6" fill="#5a1f27"/>
+                <rect x="48" y="26" width="34" height="6" fill="#5a1f27"/>
+                <!-- trineo -->
+                <rect x="48" y="38" width="56" height="10" fill="#c0392b"/>
+                <rect x="44" y="42" width="64" height="6" fill="#a93226"/>
+                <rect x="46" y="32" width="44" height="4" fill="#e74c3c"/>
+                <rect x="50" y="28" width="30" height="4" fill="#d74649"/>
+                <rect x="50" y="30" width="8" height="2" fill="#f06862"/>
+                <rect x="70" y="38" width="4" height="10" fill="#ffd65a"/>
+                <rect x="60" y="42" width="4" height="2" fill="#ffd65a"/>
+                <rect x="42" y="48" width="68" height="4" fill="#8a5a3a"/>
+                <rect x="42" y="52" width="10" height="2" fill="#6d452d"/>
+                <rect x="100" y="52" width="10" height="2" fill="#6d452d"/>
+                <rect x="48" y="46" width="8" height="2" fill="#c89a6a"/>
+                <rect x="98" y="46" width="8" height="2" fill="#c89a6a"/>
+
+                <!-- saco -->
+                <rect x="82" y="18" width="18" height="18" fill="#5a3418"/>
+                <rect x="84" y="14" width="14" height="6" fill="#7a4a22"/>
+                <rect x="86" y="12" width="10" height="2" fill="#d8b07a"/>
+                <rect x="86" y="20" width="6" height="6" fill="#8a5a3a"/>
+                <rect x="92" y="26" width="4" height="4" fill="#b07a4a"/>
+                <rect x="86" y="10" width="4" height="2" fill="#ffd65a"/>
+                <rect x="94" y="10" width="4" height="2" fill="#ff6f61"/>
+
+                <!-- Santa -->
+                <rect x="56" y="6" width="6" height="6" fill="#ffffff"/>
+                <rect x="50" y="8" width="16" height="6" fill="#7d2029"/>
+                <rect x="48" y="14" width="20" height="6" fill="#7d2029"/>
+                <rect x="46" y="20" width="24" height="4" fill="#ffffff"/>
+                <rect x="48" y="20" width="20" height="2" fill="#d8e4ff"/>
+                <rect x="50" y="24" width="16" height="8" fill="#f2c49f"/>
+                <rect x="50" y="24" width="8" height="4" fill="#ffe0b8"/>
+                <rect x="54" y="26" width="2" height="2" fill="#2f2a38"/>
+                <rect x="62" y="26" width="2" height="2" fill="#2f2a38"/>
+                <rect x="58" y="28" width="4" height="2" fill="#d69b78"/>
+                <rect x="48" y="30" width="20" height="6" fill="#ffffff"/>
+                <rect x="50" y="34" width="16" height="4" fill="#f0f5ff"/>
+                <rect x="48" y="36" width="20" height="10" fill="#d74649"/>
+                <rect x="50" y="38" width="16" height="2" fill="#ffffff"/>
+                <rect x="56" y="40" width="4" height="6" fill="#2f2a38"/>
+                <rect x="56" y="42" width="4" height="2" fill="#ffd65a"/>
+                <rect x="68" y="36" width="4" height="8" fill="#d74649"/>
+                <rect x="70" y="32" width="6" height="4" fill="#f2c49f"/>
+              </svg>
+            </div>
+
+            <!-- Mensaje -->
+            <div class="select-gift-msg hidden" id="select-gift-msg">Selecciona un regalo para abrir</div>
+
+            <!-- Árbol de Navidad -->
+            <div class="tree-wrap">
+              <svg class="pixel-art tree" viewBox="0 0 112 128" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-label="Árbol de Navidad">
+                <!-- estrella -->
+                <rect x="52" y="2" width="8" height="4" fill="#b07818"/>
+                <rect x="48" y="6" width="16" height="4" fill="#ffd65a"/>
+                <rect x="44" y="10" width="24" height="6" fill="#ffd65a"/>
+                <rect x="48" y="16" width="16" height="4" fill="#ffe98a"/>
+                <rect x="52" y="20" width="8" height="4" fill="#fff3a6"/>
+
+                <!-- contorno del árbol -->
+                <rect x="50" y="24" width="12" height="6" fill="#0d4a2b"/>
+                <rect x="46" y="30" width="20" height="6" fill="#0d4a2b"/>
+                <rect x="44" y="36" width="24" height="6" fill="#0d4a2b"/>
+                <rect x="40" y="42" width="32" height="6" fill="#0d4a2b"/>
+                <rect x="38" y="48" width="36" height="6" fill="#0d4a2b"/>
+                <rect x="34" y="54" width="44" height="6" fill="#0d4a2b"/>
+                <rect x="32" y="60" width="48" height="6" fill="#0d4a2b"/>
+                <rect x="28" y="66" width="56" height="6" fill="#0d4a2b"/>
+                <rect x="26" y="72" width="60" height="6" fill="#0d4a2b"/>
+                <rect x="22" y="78" width="68" height="6" fill="#0d4a2b"/>
+                <rect x="20" y="84" width="72" height="6" fill="#0d4a2b"/>
+                <rect x="16" y="90" width="80" height="8" fill="#0d4a2b"/>
+                <rect x="20" y="98" width="72" height="6" fill="#0d4a2b"/>
+
+                <!-- hojas -->
+                <rect x="52" y="24" width="8" height="6" fill="#45b86b"/>
+                <rect x="48" y="30" width="16" height="6" fill="#2c9a58"/>
+                <rect x="46" y="36" width="20" height="6" fill="#2c9a58"/>
+                <rect x="42" y="42" width="28" height="6" fill="#2c9a58"/>
+                <rect x="40" y="48" width="32" height="6" fill="#1a7442"/>
+                <rect x="36" y="54" width="40" height="6" fill="#2c9a58"/>
+                <rect x="34" y="60" width="44" height="6" fill="#1a7442"/>
+                <rect x="30" y="66" width="52" height="6" fill="#2c9a58"/>
+                <rect x="28" y="72" width="56" height="6" fill="#1a7442"/>
+                <rect x="24" y="78" width="64" height="6" fill="#2c9a58"/>
+                <rect x="22" y="84" width="68" height="6" fill="#1a7442"/>
+                <rect x="18" y="90" width="76" height="8" fill="#2c9a58"/>
+                <rect x="22" y="98" width="68" height="6" fill="#1a7442"/>
+
+                <!-- brillos -->
+                <rect x="54" y="24" width="4" height="4" fill="#6ed889"/>
+                <rect x="48" y="32" width="6" height="4" fill="#45b86b"/>
+                <rect x="42" y="44" width="8" height="4" fill="#45b86b"/>
+                <rect x="36" y="56" width="8" height="4" fill="#45b86b"/>
+                <rect x="30" y="68" width="10" height="4" fill="#45b86b"/>
+                <rect x="24" y="80" width="12" height="4" fill="#45b86b"/>
+                <rect x="20" y="92" width="14" height="4" fill="#45b86b"/>
+                <rect x="82" y="52" width="4" height="4" fill="#125a32"/>
+                <rect x="88" y="72" width="4" height="4" fill="#125a32"/>
+                <rect x="92" y="90" width="4" height="4" fill="#125a32"/>
+
+                <!-- nieve en ramas -->
+                <rect x="46" y="34" width="8" height="2" fill="#dff3ff"/>
+                <rect x="38" y="50" width="10" height="2" fill="#dff3ff"/>
+                <rect x="32" y="64" width="12" height="2" fill="#dff3ff"/>
+                <rect x="24" y="82" width="14" height="2" fill="#dff3ff"/>
+                <rect x="18" y="96" width="16" height="2" fill="#dff3ff"/>
+
+                <!-- guirnalda escalonada -->
+                <rect x="50" y="30" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="54" y="34" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="58" y="38" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="46" y="40" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="50" y="44" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="54" y="48" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="58" y="52" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="62" y="56" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="38" y="58" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="42" y="62" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="46" y="66" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="50" y="70" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="54" y="74" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="58" y="78" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="62" y="82" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="66" y="86" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="30" y="72" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="34" y="76" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="38" y="80" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="42" y="84" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="46" y="88" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="50" y="92" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="70" y="90" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="66" y="94" width="4" height="2" fill="#d7f7ff"/>
+                <rect x="62" y="98" width="4" height="2" fill="#d7f7ff"/>
+
+                <!-- adornos -->
+                <rect x="48" y="40" width="6" height="6" fill="#9e2f37"/>
+                <rect x="50" y="40" width="2" height="2" fill="#ff9b8f"/>
+                <rect x="66" y="52" width="6" height="6" fill="#8ad7ff"/>
+                <rect x="68" y="52" width="2" height="2" fill="#d7f7ff"/>
+                <rect x="38" y="66" width="6" height="6" fill="#ffd65a"/>
+                <rect x="40" y="66" width="2" height="2" fill="#fff3a6"/>
+                <rect x="76" y="76" width="6" height="6" fill="#ff8fb1"/>
+                <rect x="78" y="76" width="2" height="2" fill="#ffd0dd"/>
+                <rect x="28" y="88" width="6" height="6" fill="#6ee7ff"/>
+                <rect x="30" y="88" width="2" height="2" fill="#d7f7ff"/>
+                <rect x="86" y="94" width="6" height="6" fill="#ffd65a"/>
+                <rect x="88" y="94" width="2" height="2" fill="#fff3a6"/>
+
+                <!-- luces intermitentes -->
+                <rect class="light light-a" x="56" y="44" width="4" height="4" fill="#ff6f61"/>
+                <rect class="light light-b" x="42" y="56" width="4" height="4" fill="#6ee7ff"/>
+                <rect class="light light-c" x="72" y="64" width="4" height="4" fill="#ffd84a"/>
+                <rect class="light light-a" x="34" y="78" width="4" height="4" fill="#ff9cf5"/>
+                <rect class="light light-b" x="82" y="84" width="4" height="4" fill="#9dff8a"/>
+                <rect class="light light-c" x="24" y="96" width="4" height="4" fill="#ffd84a"/>
+                <rect class="light light-a" x="58" y="96" width="4" height="4" fill="#ff5d73"/>
+                <rect class="light light-b" x="76" y="98" width="4" height="4" fill="#6ee7ff"/>
+
+                <!-- tronco -->
+                <rect x="48" y="104" width="16" height="8" fill="#5a3418"/>
+                <rect x="46" y="112" width="20" height="8" fill="#7a4a22"/>
+                <rect x="50" y="112" width="4" height="8" fill="#9c6336"/>
+                <rect x="44" y="120" width="24" height="4" fill="#5a3418"/>
+              </svg>
+            </div>
+
+            <!-- Regalos clicables (3 regalos, separados y al centro) -->
+            <div class="gifts clickable-gifts" id="gifts-layer">
+              <button class="gift gift-red drop-gift" id="gift-1" type="button" aria-label="Regalo 1">
+                <span class="gift-box"></span>
+                <span class="gift-ribbon-v"></span>
+                <span class="gift-ribbon-h"></span>
+                <span class="gift-bow"></span>
+                <span class="gift-open-lid"></span>
+              </button>
+              <button class="gift gift-blue drop-gift" id="gift-2" type="button" aria-label="Regalo 2">
+                <span class="gift-box"></span>
+                <span class="gift-ribbon-v"></span>
+                <span class="gift-ribbon-h"></span>
+                <span class="gift-bow"></span>
+                <span class="gift-open-lid"></span>
+              </button>
+              <button class="gift gift-green drop-gift" id="gift-3" type="button" aria-label="Regalo 3">
+                <span class="gift-box"></span>
+                <span class="gift-ribbon-v"></span>
+                <span class="gift-ribbon-h"></span>
+                <span class="gift-bow"></span>
+                <span class="gift-open-lid"></span>
+              </button>
+            </div>
+
+            <!-- Liz -->
+            <div class="character girl-wrap scene3-girl" id="scene3-girl">
+              <svg class="pixel-art girl" viewBox="0 0 64 72" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-label="Liz">
+                <!-- pelo (cabeza un poco más pequeña) -->
+                <rect x="20" y="6" width="24" height="4" fill="#161522"/>
+                <rect x="16" y="10" width="32" height="6" fill="#161522"/>
+                <rect x="14" y="16" width="8" height="18" fill="#161522"/>
+                <rect x="42" y="16" width="8" height="16" fill="#161522"/>
+                <rect x="20" y="8" width="24" height="2" fill="#242330"/>
+                <rect x="18" y="10" width="28" height="4" fill="#242330"/>
+                <rect x="16" y="16" width="6" height="16" fill="#242330"/>
+                <rect x="44" y="16" width="6" height="14" fill="#242330"/>
+                <rect x="22" y="8" width="10" height="2" fill="#4a4456"/>
+                <rect x="18" y="12" width="6" height="2" fill="#4a4456"/>
+                <rect x="46" y="20" width="2" height="8" fill="#4a4456"/>
+
+                <!-- cara -->
+                <rect x="20" y="14" width="24" height="16" fill="#d69b78"/>
+                <rect x="22" y="14" width="20" height="14" fill="#f2c49f"/>
+                <rect x="22" y="14" width="12" height="4" fill="#ffe0b8"/>
+                <rect x="38" y="18" width="4" height="8" fill="#d69b78"/>
+                <rect x="20" y="12" width="24" height="4" fill="#242330"/>
+                <rect x="26" y="16" width="6" height="2" fill="#242330"/>
+                <rect x="36" y="16" width="4" height="2" fill="#242330"/>
+                <rect x="25" y="20" width="2" height="3" fill="#2f2a38"/>
+                <rect x="36" y="20" width="2" height="3" fill="#2f2a38"/>
+                <rect x="25" y="20" width="1" height="1" fill="#ffffff"/>
+                <rect x="36" y="20" width="1" height="1" fill="#ffffff"/>
+                <rect x="29" y="24" width="4" height="2" fill="#f2a6a6"/>
+                <rect x="30" y="27" width="2" height="1" fill="#b96b6b"/>
+
+                <!-- cuello -->
+                <rect x="29" y="30" width="6" height="4" fill="#d69b78"/>
+
+                <!-- casaca -->
+                <rect x="22" y="32" width="22" height="6" fill="#3b2a24"/>
+                <rect x="16" y="38" width="32" height="18" fill="#3b2a24"/>
+                <rect x="22" y="34" width="22" height="4" fill="#9b6745"/>
+                <rect x="18" y="38" width="28" height="16" fill="#8a5b3c"/>
+                <rect x="20" y="40" width="4" height="14" fill="#b47b52"/>
+                <rect x="42" y="40" width="4" height="14" fill="#65402b"/>
+                <rect x="25" y="34" width="5" height="4" fill="#65402b"/>
+                <rect x="35" y="34" width="5" height="4" fill="#65402b"/>
+                <rect x="31" y="36" width="3" height="18" fill="#5f371d"/>
+                <rect x="32" y="38" width="1" height="2" fill="#d4a46f"/>
+                <rect x="32" y="42" width="1" height="2" fill="#d4a46f"/>
+                <rect x="32" y="46" width="1" height="2" fill="#d4a46f"/>
+                <rect x="20" y="48" width="6" height="5" fill="#65402b"/>
+                <rect x="40" y="48" width="6" height="5" fill="#65402b"/>
+
+                <!-- brazos -->
+                <rect x="10" y="38" width="8" height="14" fill="#3b2a24"/>
+                <rect x="12" y="38" width="6" height="12" fill="#8a5b3c"/>
+                <rect x="14" y="38" width="2" height="10" fill="#b47b52"/>
+                <rect x="46" y="38" width="8" height="14" fill="#3b2a24"/>
+                <rect x="46" y="38" width="6" height="12" fill="#65402b"/>
+                <rect x="10" y="50" width="8" height="4" fill="#d69b78"/>
+                <rect x="46" y="50" width="8" height="4" fill="#d69b78"/>
+
+                <!-- pantalón negro -->
+                <rect x="20" y="56" width="24" height="6" fill="#171725"/>
+                <rect x="20" y="62" width="9" height="8" fill="#2b2b3a"/>
+                <rect x="35" y="62" width="9" height="8" fill="#2b2b3a"/>
+                <rect x="22" y="62" width="2" height="6" fill="#45455a"/>
+                <rect x="37" y="62" width="2" height="6" fill="#45455a"/>
+                <rect x="29" y="56" width="6" height="6" fill="#1f1f2e"/>
+
+                <!-- zapatos -->
+                <rect x="18" y="68" width="12" height="3" fill="#11111a"/>
+                <rect x="34" y="68" width="12" height="3" fill="#11111a"/>
+              </svg>
+            </div>
+
+            <div class="scene-sign">
+              <span>FELIZ NAVIDAD</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Transición vertical tipo parallax entre escenas -->
+        <div id="parallax-transition" class="parallax-transition hidden" aria-hidden="true">
+          <div class="parallax-layer parallax-far"></div>
+          <div class="parallax-layer parallax-mid"></div>
+          <div class="parallax-layer parallax-front"></div>
+        </div>
+
+        <!-- Botón para avanzar (arriba a la derecha) -->
+        <button class="pixel-btn advance-btn hidden" id="advance-btn" type="button">
+          <span>Avanzar</span><span class="pixel-arrow" aria-hidden="true"></span>
+        </button>
+
+        <!-- Botón para comenzar la historia -->
+        <div class="start-overlay" id="start-overlay">
+          <button class="pixel-btn start-btn" id="start-btn" type="button">Comenzar</button>
+        </div>
+
+        <!-- Botón para volver a ver la historia -->
+        <div class="start-overlay hidden" id="restart-overlay">
+          <button class="pixel-btn start-btn" id="restart-btn" type="button">Reanudar</button>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- Tarjeta de narración -->
+    <section class="narration" aria-live="polite">
+      <div class="narration-top">
+        <div class="narration-label" id="narration-label">1. Habitación de Liz</div>
+        <button id="music-toggle" class="pixel-btn music-btn" type="button" aria-pressed="true">♪ Música: Sí</button>
+      </div>
+      <p id="narration-text" class="narration-text">
+        Nochebuena tranquila... la nieve cae y la magia está por comenzar.
+      </p>
+    </section>
+
+    <!-- Modal regalo -->
+    <div id="gift-modal" class="modal hidden" aria-hidden="true">
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <p class="modal-tag">REGALO</p>
+        <h2 id="modal-title">¡Sorpresa!</h2>
+        <div class="modal-gift-art" aria-hidden="true">
+          <div class="big-gift">
+            <div class="big-gift-lid"></div>
+            <div class="big-gift-box"></div>
+            <div class="big-gift-ribbon"></div>
+          </div>
+        </div>
+        <p id="gift-message" class="modal-message">
+          Aquí irá tu mensaje o regalo especial.
+        </p>
+        <div id="gift-extra" class="gift-extra"></div>
+        <button id="close-modal" class="pixel-btn secondary" type="button">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
