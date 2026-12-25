@@ -1,6 +1,12 @@
 // Escena navideña pixelada - historia con inicio y avance manuales
 
 const narrationText = document.getElementById("narration-text");
+const narrationLabel = document.getElementById("narration-label");
+const sceneTitles = [
+  "1. Habitación de Liz",
+  "2. Choza de Santa",
+  "3. Plaza de Baños del Inca"
+];
 const scene1 = document.getElementById("scene-1");
 const scene2 = document.getElementById("scene-2");
 const scene3 = document.getElementById("scene-3");
@@ -43,7 +49,6 @@ const giftOrder = ["gift-1", "gift-3", "gift-2"];
 const giftSurprise = {}; // id de caja -> índice de sorpresa asignado al abrirla
 let surprisesAssigned = 0;
 
-let selectedGift = null;
 let giftClickable = false;
 let giftBusy = false;
 let currentScene = 0;
@@ -71,6 +76,7 @@ function showScene(sceneNumber) {
   scenes.forEach((el, i) => {
     el.classList.toggle("active", i === sceneNumber - 1);
   });
+  narrationLabel.textContent = sceneTitles[sceneNumber - 1] || "";
   return scenes[sceneNumber - 1];
 }
 
@@ -122,7 +128,6 @@ const melodyNotes = {
 const music = {
   ctx: null,
   master: null,
-  timer: null,
   step: 0,
   nextTime: 0,
   muted: false,
@@ -188,7 +193,7 @@ function startMusic() {
   music.master.gain.value = music.muted ? 0 : 0.55;
   music.master.connect(music.ctx.destination);
   music.nextTime = music.ctx.currentTime + 0.05;
-  music.timer = setInterval(scheduleMusic, 250);
+  setInterval(scheduleMusic, 250);
   scheduleMusic();
 }
 
@@ -276,8 +281,8 @@ const giftContents = {
     alt: "Dibujo"
   },
   "gift-2": {
-    title: "Para liz",
-    message: "Feliz navidad Liiiiiz, disfruta de lo que queda de la navidad",
+    title: "Para Liz",
+    message: "¡Feliz Navidad, Liiiiiz! Disfruta de lo que queda de la Navidad.",
     type: "image",
     src: "recursos/gato.jpg",
     alt: "Gato"
@@ -310,7 +315,7 @@ function openGiftModal(surpriseId) {
     audio.preload = "metadata";
     const errorMsg = document.createElement("p");
     errorMsg.className = "gift-media-error hidden";
-    errorMsg.textContent = `No se encontró "${content.src}". Coloca el archivo MP3 en la misma carpeta que index.html.`;
+    errorMsg.textContent = `No se encontró "${content.src}". Verifica que el archivo de audio exista en la carpeta recursos.`;
     audio.addEventListener("error", () => {
       errorMsg.classList.remove("hidden");
     });
@@ -323,7 +328,7 @@ function openGiftModal(surpriseId) {
     img.loading = "lazy";
     const errorMsg = document.createElement("p");
     errorMsg.className = "gift-media-error hidden";
-    errorMsg.textContent = `No se encontró "${content.src}". Coloca la imagen JPG en la misma carpeta que index.html.`;
+    errorMsg.textContent = `No se encontró "${content.src}". Verifica que la imagen exista en la carpeta recursos.`;
     img.addEventListener("error", () => {
       img.style.display = "none";
       errorMsg.classList.remove("hidden");
@@ -395,7 +400,7 @@ const letterLines = [
   "7. 〰〰〰〰〰〰",
   "8. 〰〰〰 〰〰〰〰〰",
   "",
-  "Atte: Liz"
+  "Atte.: Liz"
 ];
 
 async function typeLetter() {
@@ -513,7 +518,7 @@ async function playScene1() {
   await wait(600);
   await typeLetter();
   await wait(1200);
-  await setNarration("Después de mucho tiempo Liz termina su carta y la envía a Santa.");
+  await setNarration("Después de mucho tiempo, Liz termina su carta y la envía a Santa.");
   await wait(600);
 
   await sendLetterToSantaEdge();
@@ -562,16 +567,15 @@ function resetGifts() {
   selectGiftMsg.textContent = "Selecciona un regalo para abrir";
   for (const key of Object.keys(giftSurprise)) delete giftSurprise[key];
   surprisesAssigned = 0;
-  selectedGift = null;
   giftClickable = false;
   giftBusy = false;
   landedCount = 0;
   openedCount = 0;
 
-  // Liz arranca desde su sitio; se guarda esa posición base para caminar
+  // Liz arranca desde su sitio (la posición base la define el CSS según pantalla)
   scene3Girl.style.transition = "none";
-  scene3Girl.style.right = "8%";
-  scene3Girl.style.left = "auto";
+  scene3Girl.style.right = "";
+  scene3Girl.style.left = "";
   scene3Girl.style.transform = "translateX(0)";
   void scene3Girl.offsetWidth;
   scene3Girl.style.transition = "";
@@ -694,7 +698,6 @@ function setupGiftClicks() {
       giftBusy = true;
       gift.dataset.opening = "true";
       gift.disabled = true;
-      selectedGift = gift;
       selectGiftMsg.classList.add("hidden");
 
       const wasOpened = gift.classList.contains("opened");
@@ -737,7 +740,7 @@ async function playScene3() {
   resetGifts();
   setupGiftClicksOnce();
 
-  await setNarration("En la noche Santa vuela en su trineo y lanza los regalos... ¡JO JO JO! ¡Feliz Navidad!");
+  await setNarration("Por la noche, Santa vuela en su trineo y lanza los regalos... ¡Jo, jo, jo! ¡Feliz Navidad!");
   sleighWrap.classList.remove("flying");
   void sleighWrap.offsetWidth;
   sleighWrap.classList.add("flying");

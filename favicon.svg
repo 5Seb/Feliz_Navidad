@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>Copo de nieve</title>
+  <rect x="1" y="1" width="30" height="30" rx="6" fill="#141b4d" stroke="#8ea2ff" stroke-width="2" />
+  <g fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M16 14.8V4.5M17.04 15.4L25.96 10.25M17.04 16.6L25.96 21.75M16 17.2V27.5M14.96 16.6L6.04 21.75M14.96 15.4L6.04 10.25" />
+    <path d="M16 9.6L12.88 7.8M16 9.6L19.12 7.8M21.54 12.8V9.2M21.54 12.8L24.66 14.6M21.54 19.2L24.66 17.4M21.54 19.2V22.8M16 22.4L19.12 24.2M16 22.4L12.88 24.2M10.46 19.2V22.8M10.46 19.2L7.34 17.4M10.46 12.8L7.34 14.6M10.46 12.8V9.2" />
+  </g>
+  <path d="M16 12.8L19.2 16L16 19.2L12.8 16Z" fill="#161522" />
+  <path d="M16 14L18 16L16 18L14 16Z" fill="#ffd65a" />
+</svg>

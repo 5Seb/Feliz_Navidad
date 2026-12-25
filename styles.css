@@ -4,11 +4,9 @@
    ============================================================ */
 
 :root {
-  --ink: #161522;
   --panel: #1c2257;
   --panel-border: #8ea2ff;
   --text: #f4f6ff;
-  --accent: #ffd65a;
   --snow: #ffffff;
 }
 
@@ -52,12 +50,6 @@ body {
   overflow: hidden;
   image-rendering: pixelated;
   background: #111;
-}
-
-@media (max-width: 700px) {
-  .modal-card { padding: 18px 14px; }
-  .modal-card h2 { font-size: 16px; }
-  .modal-message { font-size: 9px; }
 }
 
 .story-scene {
@@ -167,14 +159,14 @@ body {
   position: absolute;
   left: 3%;
   bottom: 11%;
-  width: 250px;
+  width: min(250px, 22vw);
   z-index: 3;
 }
 
 /* Ventana */
 .window {
   position: absolute;
-  top: 44px;
+  top: 72px;
   left: 54px;
   width: 220px;
   height: 160px;
@@ -275,7 +267,7 @@ body {
 .desk {
   position: absolute;
   left: 46%;
-  bottom: 18%;
+  bottom: 6%;
   width: 280px;
   height: 140px;
   z-index: 5;
@@ -313,64 +305,11 @@ body {
 .desk-leg.dl { left: 18px; }
 .desk-leg.dr { right: 18px; }
 
-.paper-sheet {
-  position: absolute;
-  left: 88px;
-  top: 0;
-  width: 88px;
-  height: 40px;
-  background: #fffaf0;
-  border: 3px solid #d8ccb0;
-  box-shadow: 4px 4px 0 rgba(0,0,0,0.12);
-}
-
-.paper-sheet::before {
-  content: "";
-  position: absolute;
-  right: -3px;
-  top: -3px;
-  width: 8px;
-  height: 8px;
-  background: #d8ccb0;
-  box-shadow: -4px 4px 0 #f3ead8;
-}
-
-.paper-line {
-  height: 3px;
-  background: #d8ccb0;
-  margin: 6px 8px;
-}
-
-.pl2 { width: 56px; }
-.pl3 { width: 40px; }
-
-.pencil {
-  position: absolute;
-  left: 178px;
-  top: 12px;
-  width: 40px;
-  height: 8px;
-  background: #f4c542;
-  border: 2px solid #c89a2a;
-  box-shadow: inset 0 2px 0 #ffe08a;
-}
-
-.pencil::after {
-  content: "";
-  position: absolute;
-  right: -8px;
-  top: 0;
-  width: 6px;
-  height: 4px;
-  background: #f2c9a0;
-  box-shadow: 2px 2px 0 #b98a68;
-}
-
 /* Liz de pie en la habitación */
 .liz-desk-wrap {
   position: absolute;
   left: 28%;
-  bottom: 18%;
+  bottom: 6%;
   width: 155px;
   z-index: 6;
   text-align: center;
@@ -387,7 +326,7 @@ body {
 /* Carta */
 .letter-card {
   position: absolute;
-  top: 38px;
+  top: 84px;
   right: 58px;
   width: min(400px, 38vw);
   height: 330px;
@@ -412,7 +351,7 @@ body {
   font-size: 9px;
   line-height: 2;
   white-space: pre-line;
-  height: 230px;
+  height: 238px;
   overflow: hidden;
 }
 
@@ -459,18 +398,6 @@ body {
   transform: translateY(-10px);
 }
 
-.env-paper {
-  position: absolute;
-  left: 10px;
-  top: 8px;
-  width: 44px;
-  height: 24px;
-  background: #fffaf0;
-  border: 2px solid #e6dcc2;
-  opacity: 0;
-  transform: translateY(0);
-}
-
 /* ===================== ESCENA 2: CASA DE SANTA ===================== */
 
 .santa-house {
@@ -504,7 +431,7 @@ body {
 
 .house-window {
   position: absolute;
-  top: 44px;
+  top: 90px;
   right: 100px;
   width: 210px;
   height: 155px;
@@ -534,7 +461,7 @@ body {
 .wreath {
   position: absolute;
   top: 66px;
-  left: 110px;
+  left: 90px;
   width: 100px;
   height: 100px;
   filter: drop-shadow(4px 4px 0 rgba(0,0,0,0.22));
@@ -692,7 +619,7 @@ body {
 .moon {
   position: absolute;
   top: 36px;
-  right: 64px;
+  right: 210px;
   width: 64px;
   height: 64px;
   filter: drop-shadow(4px 4px 0 rgba(0,0,0,0.2));
@@ -775,7 +702,7 @@ body {
   left: 50%;
   bottom: 90px;
   transform: translateX(-50%);
-  width: min(400px, 44vw);
+  width: min(400px, 44vw, 45vh);
   z-index: 5;
 }
 
@@ -832,7 +759,7 @@ body {
 /* Mensaje */
 .select-gift-msg {
   position: absolute;
-  top: 170px;
+  top: 112px;
   left: 50%;
   transform: translateX(-50%);
   background: #11163f;
@@ -1225,9 +1152,10 @@ body {
   inset: 0;
   background: rgba(6, 8, 24, 0.78);
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
   padding: 20px;
+  overflow-y: auto;
   z-index: 50;
 }
 
@@ -1237,6 +1165,7 @@ body {
 
 .modal-card {
   width: min(520px, 100%);
+  margin: auto;
   background: #1a1f55;
   border: 4px solid #ffd65a;
   box-shadow: 0 0 0 4px #0a0e2a, 8px 8px 0 rgba(0,0,0,0.45);
@@ -1487,21 +1416,85 @@ body {
 @media (max-width: 1150px) {
   .santa-reading-wrap { width: min(300px, 24vw); left: 12%; }
   .long-list { left: 42%; width: min(330px, 28vw); }
-  .house-window { width: 170px; height: 130px; right: 40px; top: 30px; }
+  .house-window { width: 170px; height: 130px; right: 40px; top: 90px; }
+  .house-tree-wrap { width: min(300px, 24vw); right: 2%; }
+  .moon { right: 170px; }
 }
 
 @media (max-width: 900px) {
-  .letter-card { width: 300px; right: 20px; }
+  .letter-card { width: 300px; right: 20px; top: 84px; height: 348px; }
+  .letter-body { height: 254px; }
   .liz-desk-wrap { left: 24%; width: 138px; }
   .santa-reading-wrap { width: 240px; left: 10%; }
-  .long-list { left: 45%; width: 270px; }
-  .wreath { left: 70px; width: 80px; height: 80px; }
+  .long-list { left: 45%; width: 270px; top: 84px; }
+  .wreath { left: 70px; top: 40px; width: 80px; height: 80px; }
   .shelf { left: 60px; }
   .room-tree-wrap { display: none; }
-  .house-tree-wrap { width: 220px; }
+  .house-tree-wrap { width: min(200px, 14vw); right: 1%; bottom: 6%; }
   .house-window { display: none; }
-  .tree-wrap { width: 320px; }
+  .scene-sign { display: none; }
+  .poster { left: 280px; }
+  .tree-wrap { width: min(320px, 36vh); }
   .character { width: 130px; }
+  .scene3-girl { right: 2%; }
+}
+
+/* Alturas reducidas: se ocultan adornos de arriba para no chocar con la carta, Santa o la luna */
+@media (max-height: 800px) and (min-width: 701px) {
+  .shelf { display: none; }
+}
+
+@media (max-height: 870px) and (min-width: 901px) {
+  .house-tree-wrap { width: 240px; right: 2%; }
+}
+
+@media (max-height: 780px) and (min-width: 901px) {
+  .house-tree-wrap { display: none; }
+}
+
+@media (max-height: 740px) and (min-width: 701px) {
+  .room-tree-wrap { display: none; }
+}
+
+@media (max-height: 680px) and (min-width: 701px) {
+  .wreath { display: none; }
+}
+
+/* Portátiles/tablets con poca altura: carta y escritorio más compactos */
+@media (max-height: 780px) and (min-width: 701px) {
+  .letter-card {
+    top: 78px;
+    height: 272px;
+  }
+  .letter-title { font-size: 8px; margin-bottom: 8px; padding-bottom: 6px; }
+  .letter-body { font-size: 8px; height: 192px; line-height: 1.7; }
+}
+
+@media (max-height: 680px) and (min-width: 701px) {
+  .letter-card {
+    top: 78px;
+    height: 226px;
+    padding: 12px;
+  }
+  .letter-title { font-size: 7px; margin-bottom: 6px; padding-bottom: 5px; }
+  .letter-body { font-size: 7px; height: 161px; line-height: 1.75; }
+  .desk { transform: scale(0.8); transform-origin: bottom left; }
+  .liz-desk-wrap { width: 124px; }
+  .desk, .liz-desk-wrap { bottom: 2%; }
+}
+
+@media (max-height: 580px) and (min-width: 701px) {
+  .letter-card {
+    top: 78px;
+    height: 182px;
+    padding: 8px;
+  }
+  .letter-title { font-size: 6px; margin-bottom: 2px; padding-bottom: 2px; }
+  .letter-body { font-size: 6px; height: 134px; line-height: 1.7; }
+  .desk { transform: scale(0.58); }
+  .liz-desk-wrap { width: 104px; }
+  .desk, .liz-desk-wrap { bottom: 1%; }
+  .scene3-girl { width: 130px; bottom: 70px; }
 }
 
 @media (max-width: 700px) {
@@ -1516,13 +1509,13 @@ body {
   .letter-card {
     width: min(260px, 52vw);
     right: 10px;
-    top: 16px;
-    height: 280px;
+    top: 80px;
+    height: 246px;
     padding: 12px;
   }
 
-  .letter-body { font-size: 7px; height: 195px; line-height: 1.8; }
-  .letter-title { font-size: 8px; }
+  .letter-title { font-size: 8px; margin-bottom: 8px; padding-bottom: 6px; }
+  .letter-body { font-size: 7px; height: 178px; line-height: 1.8; }
 
   .desk {
     transform: scale(0.8);
@@ -1535,17 +1528,23 @@ body {
   .shelf { display: none; }
 
   .santa-reading-wrap { width: 190px; left: 6%; bottom: 14%; }
-  .long-list { width: min(210px, 42vw); left: 45%; top: 20px; }
+  .long-list { width: min(210px, 42vw); left: 45%; top: 84px; }
   .long-list-items p { font-size: 7px; }
   .wreath { width: 64px; height: 64px; left: 30px; top: 44px; }
   .house-tree-wrap { width: 190px; right: 6%; bottom: 10%; }
 
-  .tree-wrap { width: 260px; bottom: 96px; }
+  .tree-wrap { width: min(260px, 40vw, 36vh); bottom: 96px; }
   .character { width: 97px; bottom: 96px; }
+  .scene3-girl { bottom: 160px; }
   .gifts { transform: translateX(-50%) scale(0.8); transform-origin: bottom center; }
   .select-gift-msg { font-size: 8px; width: 80%; }
   .narration-text { font-size: 9px; }
-  .moon { width: 48px; height: 48px; right: 24px; }
+  .moon { width: 48px; height: 48px; right: 190px; }
+  .advance-btn { top: 12px; right: 12px; }
+}
+
+@media (max-width: 540px) {
+  .poster { display: none; }
 }
 
 @media (max-width: 520px) {
@@ -1560,12 +1559,12 @@ body {
   .letter-card {
     width: min(210px, 54vw);
     right: 8px;
-    top: 10px;
-    height: 250px;
+    top: 72px;
+    height: 220px;
     padding: 10px;
   }
-  .letter-body { font-size: 6px; height: 170px; line-height: 1.7; }
-  .letter-title { font-size: 7px; margin-bottom: 10px; }
+  .letter-body { font-size: 6px; height: 145px; line-height: 1.7; }
+  .letter-title { font-size: 7px; margin-bottom: 8px; padding-bottom: 6px; }
 
   .desk {
     transform: scale(0.68);
@@ -1575,8 +1574,8 @@ body {
   }
   .liz-desk-wrap { width: 96px; left: 6%; bottom: 16%; }
 
-  .santa-reading-wrap { width: 160px; left: 4%; bottom: 12%; }
-  .long-list { width: min(185px, 46vw); left: 44%; top: 14px; padding: 10px; }
+  .santa-reading-wrap { width: 150px; left: 2%; bottom: 12%; }
+  .long-list { width: min(185px, 46vw); left: 44%; top: 84px; padding: 10px; }
   .long-list-title { font-size: 7px; }
   .long-list-items p { font-size: 6px; line-height: 1.7; }
   .wreath { width: 56px; height: 56px; left: 20px; top: 16px; }
@@ -1594,8 +1593,18 @@ body {
   .narration-text { font-size: 8px; line-height: 1.8; min-height: 36px; }
   .pixel-btn { font-size: 8px; padding: 10px 12px; }
   .start-btn { font-size: 12px; padding: 14px 20px; }
-  .moon { width: 38px; height: 38px; right: 16px; top: 26px; }
-  .scene-sign { display: none; }
+  .moon { width: 38px; height: 38px; right: 170px; top: 26px; }
+  .advance-btn { top: 10px; right: 10px; }
+}
+
+@media (max-width: 520px) and (max-height: 660px) {
+  .letter-card {
+    top: 72px;
+    height: 198px;
+  }
+  .letter-body { height: 136px; line-height: 1.6; }
+  .desk { transform: scale(0.62); bottom: 7%; }
+  .liz-desk-wrap { bottom: 7%; }
 }
 
 @media (max-width: 400px) {
@@ -1605,11 +1614,14 @@ body {
   }
   .letter-card {
     width: min(185px, 56vw);
-    height: 235px;
+    top: 64px;
+    height: 198px;
   }
-  .letter-body { height: 155px; }
-  .desk { transform: scale(0.58); left: 38%; }
-  .liz-desk-wrap { width: 84px; left: 6%; }
+  .letter-title { margin-bottom: 6px; padding-bottom: 5px; }
+  .letter-body { height: 136px; line-height: 1.6; }
+  .window { left: 8px; }
+  .desk { transform: scale(0.58); left: 38%; bottom: 10%; }
+  .liz-desk-wrap { width: 84px; left: 6%; bottom: 10%; }
   .santa-reading-wrap { width: 140px; left: 2%; }
   .long-list { width: min(170px, 48vw); left: 47%; }
   .tree-wrap { width: 130px; }
@@ -1617,4 +1629,90 @@ body {
   .gifts { transform: translateX(-50%) scale(0.56); }
   .narration-label { font-size: 7px; }
   .music-btn { font-size: 7px; padding: 6px 8px; }
+  .moon { right: 165px; }
+  .advance-btn { top: 6px; right: 6px; padding: 8px 10px; font-size: 7px; gap: 8px; }
+}
+
+/* Pantallas muy estrechas (p. ej. plegables en vertical) */
+@media (max-width: 314px) {
+  .window { display: none; }
+  .letter-card { width: 180px; }
+}
+
+@media (max-width: 320px) {
+  .long-list { left: 50%; width: min(130px, max(118px, 42vw)); }
+}
+
+@media (max-width: 300px) {
+  .santa-reading-wrap { width: 120px; }
+}
+
+/* Ventanas muy bajas: la escena mantiene una altura mínima (la página hace scroll) */
+@media (max-height: 600px) {
+  .scene {
+    height: 470px;
+    min-height: 470px;
+  }
+}
+
+/* Ventanas bajas en pantallas medianas: altura mínima para que no se pisen carta y escritorio */
+@media (min-width: 521px) and (max-width: 700px) and (max-height: 650px) {
+  .scene {
+    height: 480px;
+    min-height: 480px;
+  }
+}
+
+/* En pantallas estrechas y bajas el arbolito de la choza se quita para no pisar la lista */
+@media (max-width: 700px) and (max-height: 780px) {
+  .house-tree-wrap { display: none; }
+}
+
+/* Móviles en horizontal: escena de altura fija (la página hace scroll) */
+@media (max-height: 480px) and (orientation: landscape) {
+  .scene {
+    height: 470px;
+    min-height: 470px;
+  }
+  .poster, .room-tree-wrap, .house-window, .shelf, .house-tree-wrap,
+  .wreath, .moon, .scene-sign { display: none; }
+  .letter-card { top: 66px; height: 248px; width: min(260px, 52vw); }
+  .letter-title { font-size: 7px; margin-bottom: 6px; padding-bottom: 5px; }
+  .letter-body { font-size: 7px; height: 184px; line-height: 1.75; }
+  .desk { transform: scale(0.8); transform-origin: bottom left; bottom: 3%; }
+  .liz-desk-wrap { width: 110px; bottom: 3%; }
+  .advance-btn { top: 8px; padding: 8px 10px; gap: 8px; }
+  .santa-reading-wrap { width: min(240px, 24vw); left: 8%; }
+  .long-list { left: 42%; width: min(330px, max(120px, 34vw)); top: 66px; }
+  .tree-wrap { width: min(240px, 34vw); bottom: 96px; }
+  .gifts { bottom: 24px; }
+  .scene3-girl { bottom: 150px; }
+  .select-gift-msg { top: 10px; left: 32%; width: min(330px, 50vw); font-size: 8px; padding: 10px 12px; }
+}
+
+/* Móviles pequeños en horizontal: escritorio y Liz más compactos para no salirse */
+@media (max-height: 480px) and (orientation: landscape) and (max-width: 400px) {
+  .desk { transform: scale(0.62); }
+  .liz-desk-wrap { width: 84px; left: 4%; }
+}
+
+/* ===================== MODAL RESPONSIVE ===================== */
+
+@media (max-width: 700px) {
+  .modal-card { padding: 18px 14px; }
+  .modal-card h2 { font-size: 16px; }
+  .modal-message { font-size: 9px; }
+}
+
+/* Pantallas bajas (móviles pequeños o en horizontal): el modal se adapta sin cortarse */
+@media (max-height: 620px) {
+  .modal { padding: 8px; }
+  .modal-card { padding: 14px 12px; }
+  .modal-tag { margin-bottom: 6px; }
+  .modal-card h2 { font-size: 15px; margin-bottom: 8px; line-height: 1.4; }
+  .modal-message { font-size: 9px; line-height: 1.7; margin-bottom: 8px; }
+  .modal-gift-art { display: none; }
+  .gift-extra { margin-bottom: 10px; }
+  .gift-song-title { margin-bottom: 6px; }
+  .gift-extra img { width: auto; max-width: 100%; max-height: 150px; object-fit: contain; }
 }
