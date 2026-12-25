@@ -3,9 +3,9 @@
 const narrationText = document.getElementById("narration-text");
 const narrationLabel = document.getElementById("narration-label");
 const sceneTitles = [
-  "1. Habitación de Liz",
-  "2. Choza de Santa",
-  "3. Plaza de Baños del Inca"
+  "Habitación de Liz",
+  "Choza de Santa",
+  "Plaza de Baños del Inca"
 ];
 const scene1 = document.getElementById("scene-1");
 const scene2 = document.getElementById("scene-2");
